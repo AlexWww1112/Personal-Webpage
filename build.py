@@ -57,7 +57,7 @@ dict(id='tracezero', name='TraceZERO', kind='digital', year='2025', engine='Unit
      type=['推箱子解谜','Box-pushing puzzle'], role=['游戏 / 关卡 / 叙事设计','Game / Level / Narrative design'],
      short=['在 0 和 1 之间，寻找被抹去的真相。','Find an erased truth between zero and one.'],
      intro=['在电脑内部移动、推动二进制方块，沿文件留下的线索追查 Project ZERO。用少量状态规则，构建空间推理与叙事探索。','Push binary boxes through a computer’s circuit-like spaces and follow a trail of files into Project ZERO. A small set of state-changing rules connects spatial reasoning with narrative discovery.'],
-     cover='trace-0.webp', images=[], design_template='templates/tracezero-design.html',
+     cover='trace-0.webp', images=[], design_template='templates/tracezero-design-pdf.html',
      trailer='ySrHKwHnQQk', links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/tracezero')],
      sections=[]),
 ]

@@ -1,0 +1,246 @@
+<section class="trace-pdf-design" id="design" aria-label="TraceZERO design portfolio"><figure class="trace-pdf-page"><a href="assets/trace-layout-04.webp" target="_blank" rel="noopener" aria-label="View Core gameplay at full size"><img src="assets/trace-layout-04.webp" alt="TraceZERO portfolio: Core gameplay" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Core gameplay</h3><p>: / Game Design
+. Core Gameplay
+· Objective: Clear a route to the key, then push it to the locked text to reach the next area.
+· Movement: Move through the level and approach boxes from the side needed for a push. Walls and the current arrangement of objects determine the avail-
+able routes.
+· Pushing: Move into a box to attempt to push it. The interaction depends on the player&#x27;s form, the box type, and the available space.
+· Binary interaction: The player&#x27;s form determines which boxes they can push. Merging boxes changes the layout and produces a new box type. Box Behavior
+describes the full interaction rules.
+· Progression: The player completes Level 3, acquires the new ability in Level 4, and then returns to the Level 3 map to complete Level 5.
+· Recovery: Checkpoints and rewind let the player try a different approach. Pressing Z restarts the current level.
+: /
+A push can clear an immediate obstruction while blocking the space needed
+for a later move. The player therefore plans both the destination of a box and
+the positions from which future pushes will be possible. Where an interaction
+. bat
+changes a box&#x27;s state, the player must also consider how that change affects
+the remaining sequence.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-05.webp" target="_blank" rel="noopener" aria-label="View Original concept and box behavior at full size"><img src="assets/trace-layout-05.webp" alt="TraceZERO portfolio: Original concept and box behavior" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Original concept and box behavior</h3><p>. Original Concept
+The original idea was to make binary values part of the puzzle logic. A box&#x27;s number The connected world extends this idea to progression. Levels 3
+affects what the player can do with it, so solving a layout involves reasoning about and 5 share a map, and Level 4 introduces a new ability between
+both space and object interactions. the two visits. Returning to that space demonstrates how a new
+A merge reduces the number of obstacles and changes how the resulting box can be ability changes the solutions available within a familiar layout.
+used. The player plans each push around the routes and positions it leaves available.
+. Box Behavior
+The player&#x27;s form determines which boxes they can push: Merging: 1 + 1 = 0
+Player Form 0 Box 1 Box
+When the player pushes a 1 box into another 1 box, the two merge into a single
+0 box. A single 1 box keeps its value during an ordinary push.
+Merging reduces the number of boxes and creates a 0 box that either form can
+0 Form Can push Cannot push
+push. Players must consider where to bring the two 1 boxes together and how
+the resulting 0 box affects the remaining route. A good solution preserves the
+1 Form Can push Can push
+space needed to approach, push, and merge objects in the right order.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-06.webp" target="_blank" rel="noopener" aria-label="View Game flow at full size"><img src="assets/trace-layout-06.webp" alt="TraceZERO portfolio: Game flow" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Game flow</h3><p>. Game Flow
+1. Observe the area and locate the key, locked target, and possible routes. The progression through the shared map is Level 3 →
+2. Identify the boxes that can be moved with the available ability. Level 4 → Level 5. The player first completes Level 3,
+3. Plan and execute a sequence that clears the key&#x27;s route while preserving room for later pushes. leaves for Level 4 to obtain the new ability, and then
+4. Rewind, return to a checkpoint, or press Z to restart if the arrangement blocks progress. returns to the Level 3 map to solve its Level 5 section.
+5. Bring the key to the locked target and continue.
+: /
+The key provides a visible objective within each puzzle. The player
+progresses by clearing a path to the key and pushing it to the
+locked target.
+From the main menu, the player can start the game, select a level,
+or quit. Loading and scene transitions connect menu navigation
+with the level sequence.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-07.webp" target="_blank" rel="noopener" aria-label="View Gameplay elements and controls at full size"><img src="assets/trace-layout-07.webp" alt="TraceZERO portfolio: Gameplay elements and controls" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Gameplay elements and controls</h3><p>. Gameplay Elements
+· Player: The controllable character, represented by a small .bat icon. Its available form determines which binary objects it can manipulate.
+· 0 and 1 boxes: Puzzle objects that shape the available routes. Their interaction rules make positioning and merging part of the solution.
+· Walls and passages: Restrict movement and shape the positions from which boxes can be pushed. Their circuit-like appearance connects navigation to the setting.
+· Key: The immediate progression object. Players must first solve the surrounding arrangement to use it.
+· Locked text and exits: Establish a destination for unlocking and connect one puzzle area to the next.
+· Ability point: Introduces a new capability in Level 4, expanding the rules available for later puzzles.
+· Checkpoints and rewind: Reduce the cost of trying an idea and recovering from a blocked arrangement.
+· File imagery: File icons and hardware text establish the environment. Decorative files should remain distinguishable from actual interactive objects.
+. Controls
+Input Action
+: /
+W / A / S / D Move
+Movement is controlled
+Movement into a box Attempt to push according to the interaction rules through the keyboard.
+Z on the title screen Start
+Z during a level Restart the current level</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-08.webp" target="_blank" rel="noopener" aria-label="View Tutorial at full size"><img src="assets/trace-layout-08.webp" alt="TraceZERO portfolio: Tutorial" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Tutorial</h3><p>. Tutorial
+Short instructions appear within the environment. The opening
+movement prompt, “wasd to move,” introduces navigation. Near
+the key, “this is the key” and “push it to the locked txt” connect
+an object directly to the player&#x27;s next objective.
+: /
+The opening levels establish movement, pushing, and the need to leave room behind a box for the next action.
+The visible movement, key, and restart prompts connect these instructions to the situation on screen.
+Level 4 introduces the new ability and gives the player a smaller arrangement in which to practice the expanded
+box interactions. On returning to the shared map in Level 5, the player applies the new ability to obstacles they
+encountered earlier.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-09.webp" target="_blank" rel="noopener" aria-label="View Level design at full size"><img src="assets/trace-layout-09.webp" alt="TraceZERO portfolio: Level design" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level design</h3><p>. Level Design
+The world follows a seven-level sequence. Levels 3 and 5 share the same map, which the player visits twice. On the first visit, the player completes Level 3 and proceeds
+to Level 4. After obtaining the new ability there, the player returns to the shared map to complete Level 5 and continue toward Level 6.
+Difficulty increases as box arrangements complicate the route to the locked text. The early levels teach players where to stand for a push and how to navigate around ob-
+stacles. Players learn the new ability in Level 4 and apply it to a familiar layout in Level 5. The final two levels combine mixed box types, constrained approaches, and key
+transport across the map.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-10.webp" target="_blank" rel="noopener" aria-label="View Level targets and Level 1 at full size"><img src="assets/trace-layout-10.webp" alt="TraceZERO portfolio: Level targets and Level 1" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level targets and Level 1</h3><p>. Level Targets
+Each level centers on clearing a path to the key and pushing it to the locked text. The design target is for the player to understand and apply a particular relationship
+between space, box type, and operation order.
+Progression should demonstrate a new understanding: anticipating a blocked route, preserving a pushing position, or applying the new ability to a familiar arrangement.
+/ Level 01
+The player starts in the chamber on the left, while the key is in the lower-right
+area and the locked text is above it on the right. Narrow passages connect-
+these spaces, placing movable boxes and fixed obstructions along the route.
+The first task is to navigate out of the starting area and recognize which boxes
+can be pushed. Once the player reaches the key, they must find a position
+from which they can push it toward the locked text. Prompts explain how to
+move,restart, and use the key.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-11.webp" target="_blank" rel="noopener" aria-label="View Level 2 at full size"><img src="assets/trace-layout-11.webp" alt="TraceZERO portfolio: Level 2" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 2</h3><p>/ Level 02
+The player begins in the upper-left section. The key
+sits near the lower center, while the locked text is in
+a separate pocket at the bottom left. Long wall
+blocks and narrow connecting passages separate
+the route to the key from the route needed to bring
+it back.
+The main decision is how to move around a box
+before committing to a push. Clearing the player&#x27;s
+path is not enough if the resulting arrangement pre-
+vents access to the side needed for key transport.
+The layout develops this distinction through bends,
+junctions, and longer routes around the walls.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-12.webp" target="_blank" rel="noopener" aria-label="View Level 3 at full size"><img src="assets/trace-layout-12.webp" alt="TraceZERO portfolio: Level 3" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 3</h3><p>/ Level 03
+Levels 3 and 5 use the same map. The player must first complete Level 3, travel to to distinguish usable routes from obstructions that cannot be moved with the
+Level 4 to obtain the new ability, and then return to this map to complete Level 5. current ability.
+On the first visit, the route runs from the upper-left entry through interconnected The first visit establishes the map&#x27;s major connections without completing its
+passages toward the key near the upper center and the locked text farther to the second puzzle stage. This gives the return journey a clear purpose: the player
+right. Mixed box types and rows of obstacles divide the space, requiring the player comes back with a new way to act on an already recognizable arrangement.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-13.webp" target="_blank" rel="noopener" aria-label="View Level 4 at full size"><img src="assets/trace-layout-13.webp" alt="TraceZERO portfolio: Level 4" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 4</h3><p>/ Level 04
+The player enters from the left. The ability pickup
+occupies the upper-middle area, while the key is
+farther to the right and the locked text lies along the
+lower part of the map. This separates acquiring the
+ability from using it to complete the level. The abili-
+ty lets the player push 1 boxes and merge a pair of
+them into a single 0 box.
+Short groups of 1 boxes and mixed arrangements
+around the wall sections provide opportunities to
+apply the expanded interactions. The player must
+then preserve a route for moving the key from the
+right-hand area toward the lower locked target. The
+level links the new ability to a concrete transport
+problem before sending the player back to the
+shared Level 3/5 map.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-14.webp" target="_blank" rel="noopener" aria-label="View Level 5 at full size"><img src="assets/trace-layout-14.webp" alt="TraceZERO portfolio: Level 5" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 5</h3><p>/ Level 05
+After completing Level 4, the player returns to the same map used for Level 3 and the player must plan a route that leaves enough room to push the key toward
+tackles its Level 5 section. The challenge shifts toward the lower network of pas- the locked text. Selective pushing and merging open space while preserving
+sages, where dense clusters of 1 boxes and tightly packed mixed groups make the access to the sides needed for later moves.
+new ability useful.
+On the second visit, the new ability lets the player move boxes that previously
+The key is in a pocket toward the lower left, with the locked text farther down the blocked their route.
+same side of the map. Walls and narrow passages separate the two objectives, so</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-15.webp" target="_blank" rel="noopener" aria-label="View Level 6 at full size"><img src="assets/trace-layout-15.webp" alt="TraceZERO portfolio: Level 6" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 6</h3><p>/ Level 06
+The player enters from the upper left. The key sits in
+a pocket on the right, and the locked text is on the
+lower-left side. Several wall islands interrupt the
+space between them, while mixed boxes occupy the
+connecting gaps.
+The player must prepare a route across the map
+before pushing the key into a narrow passage.
+Moving or merging a nearby obstacle may free one
+approach while obstructing another, so the player
+must preserve access around the wall islands. The
+level combines local box decisions with a longer
+transport plan.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-16.webp" target="_blank" rel="noopener" aria-label="View Level 7 at full size"><img src="assets/trace-layout-16.webp" alt="TraceZERO portfolio: Level 7" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Level 7</h3><p>/ Level 07
+The player starts at the upper left, with the key near
+the bottom center and the locked text toward the
+bottom left. A large wall divides the approach, and
+the right-hand area contains a dense mixture of 0
+and 1 boxes.
+The 1 box immediately below the key restricts the
+player&#x27;s approach. The player needs room to stand
+behind the key and push it toward the locked text.
+Clearing nearby boxes must therefore preserve both
+the approach to the key and the route toward the
+locked text. The final challenge combines route
+planning, selective merging, and key transport
+within one connected arrangement.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-17.webp" target="_blank" rel="noopener" aria-label="View Playtest at full size"><img src="assets/trace-layout-17.webp" alt="TraceZERO portfolio: Playtest" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Playtest</h3><p>. Playtest
+During our playtests, we found that the original map
+boundaries were unclear and the layouts were difficult to
+read. Players needed clearer visual cues to distinguish
+boundaries and understand the available routes.
+In response, we made a series of visual adjustments to
+clarify the map boundaries and improve overall readability.
+We also changed the tutorial prompts to red so that move-
+ment instructions and other guidance would stand out
+against the predominantly white and cyan environment.
+These changes aimed to help players read the space and
+notice important instructions more easily.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-18.webp" target="_blank" rel="noopener" aria-label="View Story premise at full size"><img src="assets/trace-layout-18.webp" alt="TraceZERO portfolio: Story premise" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Story premise</h3><p>: / Story
+. Premise : /
+Project ZERO is officially a protocol for permanently removing
+The player follows a t rail of seven text files left by an employee investigating Project ZERO.
+redundant or corrupted data. The protocol promises that “zero-
+Unusual server logs and transfers from supposedly inactive secure networks lead the em-
+ing” leaves no t race. As the player reconstructs the employee&#x27;s
+ployee to uncover a growing list of names and locations. Fearing that the people behind the
+investigation, they discover that the project conceals inconve-
+project will silence them, the employee leaves a digital trail for someone else to follow.
+nient facts by rewriting history and fabricating evidence.
+/ del.
+. bat</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-19.webp" target="_blank" rel="noopener" aria-label="View The file trail at full size"><img src="assets/trace-layout-19.webp" alt="TraceZERO portfolio: The file trail" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>The file trail</h3><p>. The File Trail
+File Discovery Narrative Role
+An October 25 journal entry records unusual server logs and large data transfers in-
+Opens the mystery through an
+journal_entry_13 .txt volving old ZERO files and secured networks that should no longer be online.
+employee&#x27;s private suspicion.
+Ordinary tasks sit beside instructions to back up important files, check Dr. Sullivan&#x27;s Connects everyday life to the investi-
+to_do_list .txt
+schedule, and hide the key. gation and introduces the hidden key.
+The employee tells Sullivan that ZERO is still being used. The suspicious data is a Raises the stakes and introduces
+chat_log_sullivan .txt growing manifest of names and places. Despite Sullivan&#x27;s warning to stop, the Sullivan as someone who knows the
+employee plans to gather the files and expose the operation. danger.
+Establishes the project&#x27;s official expla-
+Dr. Aris Sullivan is named as the project lead. ZERO is described as a protocol that
+Official_ZERO_Project_Summary .txt nation and Sullivan&#x27;s direct connection
+permanently removes unwanted data to improve system efficiency.
+to it.
+A hidden message from an earlier developer expresses regret at being unable to stop Suggests an earlier failed attempt to
+memory_fragment_33 .txt the project. The employee fears becoming another ghost and decides to leave a digital intervene and explains why the files
+trail. were left behind.
+Instructions written in case the employee disappears identify a file that grants access
+Transfers responsibility for exposing
+final_protocol_draft .txt to a hidden server containing the evidence. Whoever finds it must take the information
+ZERO to the person who finds the file.
+to the authorities and avoid Sullivan.
+The employee reports that they have been found. The message reveals that ZERO erases
+Delivers the central revelation and the
+facts, rewrites history, and fabricates evidence. The list identifies people who questioned
+the_last_message .txt final password clue, ending with a plea
+its operators. The message points to the name of the employee&#x27;s first pet as the password.
+to expose the operation.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-20.webp" target="_blank" rel="noopener" aria-label="View Narrative progression at full size"><img src="assets/trace-layout-20.webp" alt="TraceZERO portfolio: Narrative progression" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Narrative progression</h3><p>. Narrative Progression
+The sequence moves from a private suspicion to an
+official explanation, then exposes the conflict be-
+tween the two. A journal and a mundane to-do list
+establish a personal voice before the official project
+summary presents ZERO as a technical service. The
+later files reveal the human consequences concealed
+by that language.
+Sullivan&#x27;s role changes as the investigation unfolds.
+He first appears as a confidant who understands the
+danger. The project summary identifies him as the
+lead, and the employee&#x27;s final instructions warn the
+reader to avoid him.
+This progression makes trust part of the mystery
+while leaving his precise motives ambiguous.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-21.webp" target="_blank" rel="noopener" aria-label="View Connection to gameplay at full size"><img src="assets/trace-layout-21.webp" alt="TraceZERO portfolio: Connection to gameplay" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Connection to gameplay</h3><p>. Connection to Gameplay
+The story uses the same file-based
+language as the puzzle world. Keys,
+locked text, and access to deeper
+areas give the player immediate goals
+while the file trail supplies a reason to
+continue. Each discovery adds context
+to the journey through the computer.
+The final objective is to reach the
+hidden evidence and continue the
+employee&#x27;s effort to expose the
+people behind ZERO. The project&#x27;s
+effort to erase evidence gives the em-
+ployee&#x27;s trail its significance. The files
+can survive the employee&#x27;s disappear-
+ance and expose what ZERO tried to
+conceal.</p></figcaption></figure><figure class="trace-pdf-page"><a href="assets/trace-layout-22.webp" target="_blank" rel="noopener" aria-label="View Tools and workflow at full size"><img src="assets/trace-layout-22.webp" alt="TraceZERO portfolio: Tools and workflow" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption class="visually-hidden"><h3>Tools and workflow</h3><p>: / Tools
+. TraceZERO
+TraceZERO is developed in Unity using a 2D grid/tilemap workflow.
+Scripts handle player movement, box interactions, keys, and doors.
+The teamprototyped these interactions with simple shapes before
+adding the circuit patterns and file imagery.
+The main technical systems are:
+· Movement logic: Player and binary-box interactions.
+· Checkpoint &amp; Rewind System: Saving states and supporting
+backtracking, with object pooling used as a supporting technique.
+· UI functions: Level selection, stage loading, and scene transitions.
+Checkpoint restoration and rewind need to account for changes to
+player position, boxes, and unlocking states.</p></figcaption></figure></section>
