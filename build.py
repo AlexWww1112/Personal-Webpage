@@ -15,7 +15,7 @@ dict(id='shadow-anchor', name='Shadow Anchor', kind='digital', year='2026', engi
      short=['把未来的位置，变成当下的策略。','Make a future position part of the present decision.'],
      intro=['观察巡逻，布置标记，在三个敌人回合后传送。围绕延迟传送设计的潜行解谜游戏，包含十二个手工关卡。','Study patrols, place a marker, and teleport after three enemy turns. A stealth puzzle game built around delayed teleportation, across twelve handcrafted levels.'],
      cover='shadow-14.webp', images=[('shadow-14.webp','将巡逻、平台与机关组合的关卡。','A level combining patrols, platforms, and mechanisms.'),('shadow-22.webp','自制网格关卡编辑器，用于快速调整场景与机制。','A custom grid-based editor for revising encounters and mechanisms.')],
-     links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/shadow-anchor'),('观看预告','Watch trailer','https://youtu.be/bEHjHlO8ooE'),('完整设计文档','Design document','https://app.notion.com/p/414e95e874c88061835af40848be9043')],
+     trailer='bEHjHlO8ooE', links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/shadow-anchor')],
      sections=[
        ('设计问题','Design question','如何用规划而非反应速度，制造紧张感？','How can planning create tension?',
         '最初的方案允许玩家提前排队多回合行动，并获得额外行动点。但更长的行动序列让玩家同时追踪巡逻、路线和奖励，早期的一次变化也可能推翻后续计划。我把它收束为一个延迟生效的目的地：保留对未来的承诺，同时允许玩家在等待期间继续行动。',
@@ -42,7 +42,7 @@ dict(id='black-market', name='Black Market', kind='tabletop', year='2025–2026'
      short=['旋转一张牌，改变一桌人的机会。','Rotate a card. Change everyone’s opportunities.'],
      intro=['六个市场槽位、两枚骰子，以及朝向不同玩家的卡牌。一个为二人或四人设计的竞争型桌游，探索共享机会中的个人博弈。','Six market slots, two dice, and cards facing different players. A competitive game for two or four players about individual rivalry over shared opportunities.'],
      cover='black-0.webp', images=[('black-0.webp','共享市场与红黑资源卡。卡牌朝向决定购买权限。','The shared market and resource cards. Orientation determines access.'),('black-1.webp','实体原型的桌面测试。','Playtesting the physical prototype.')],
-     links=[('游戏规则','Read the rules','https://app.notion.com/p/408e95e874c880d5b2b2e824f86d8a18'),('完整设计文档','Design document','https://app.notion.com/p/408e95e874c8803e860fece6a05cee4c')],
+     links=[],
      sections=[
        ('设计问题','Design question','如何保留朝向机制，又减少记忆负担？','Preserve orientation. Reduce memorization.',
         '队友的早期原型使用塔罗牌的正逆位与多种独立效果。测试中，玩家难以记住效果，而过度简化又削弱了朝向的意义。我提出把朝向改为购买权限：只有面向自己一侧的明牌可以买，旋转卡牌就能转移机会。',
@@ -58,7 +58,7 @@ dict(id='tracezero', name='TraceZERO', kind='digital', year='2025', engine='Unit
      short=['在 0 和 1 之间，寻找被抹去的真相。','Find an erased truth between zero and one.'],
      intro=['在电脑内部移动、推动二进制方块，沿文件留下的线索追查 Project ZERO。用少量状态规则，构建空间推理与叙事探索。','Push binary boxes through a computer’s circuit-like spaces and follow a trail of files into Project ZERO. A small set of state-changing rules connects spatial reasoning with narrative discovery.'],
      cover='trace-0.webp', images=[('trace-6.webp','关卡设计布局：路线规划需要同时保留后续推箱子的站位。','A level layout that preserves the positions needed for later pushes.'),('trace-1.webp','TraceZERO 项目海报。','TraceZERO project poster.')],
-     links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/tracezero'),('观看预告','Watch trailer','https://youtu.be/ySrHKwHnQQk'),('完整设计文档','Design document','https://app.notion.com/p/302e95e874c880b6985ad2b2bf049a6a')],
+     trailer='ySrHKwHnQQk', links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/tracezero')],
      sections=[
        ('设计问题','Design question','让二进制成为规则，而不只是外观。','Make binary values part of play.',
         '玩家的形态决定能推动哪类方块；两个 1 方块可以合并为一个 0 方块。每次推动都同时改变空间和后续可用的交互。解谜因此不只考虑眼前的通路，还需要保留下一次推动所需的位置。',
@@ -107,7 +107,10 @@ home=f'''<main id="main"><section class="about" id="about"><div class="wrap abou
 
 for i,p in enumerate(projects):
     links=''.join(f'<a class="{"button" if j==0 else "outline-link"}" href="{url}" target="_blank" rel="noopener noreferrer">{t(zh,en)}</a>' for j,(zh,en,url) in enumerate(p['links']))
-    lead=f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])}" class="case-cover">' if p['cover'] else f'<div class="type-cover {p["id"]}" aria-hidden="true"><span>{"TOTALLY<br>SERIOUS<br>JELLY BATTLE"}</span></div>'
+    backdrop=f'<img src="assets/{p["cover"]}" alt="" class="case-backdrop" aria-hidden="true">'
+    trailer=p.get('trailer')
+    lead=f'<div class="case-trailer"><iframe src="https://www.youtube.com/embed/{trailer}?rel=0&amp;playsinline=1" title="{escape(p["name"])} trailer" width="1280" height="720" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' if trailer else ''
+    project_links=f'<div class="case-links">{links}</div>' if links else ''
     sections=''
     for j,(zhlabel,enlabel,zhtitle,entitle,zhbody,enbody) in enumerate(p['sections']):
         image=''
@@ -116,7 +119,7 @@ for i,p in enumerate(projects):
             image=f'<figure><img src="assets/{src}" alt="{escape(encap)}" loading="lazy"><figcaption>{t(zhcap,encap)}</figcaption></figure>'
         sections+=f'<section class="case-section"><div class="eyebrow accent">{t(zhlabel,enlabel)}</div><div><h2>{t(zhtitle,entitle)}</h2>{t(zhbody,enbody,tag="p",cls="case-copy")}{image}</div></section>'
     nextp=projects[(i+1)%len(projects)]
-    body=f'''<main id="main" class="case wrap"><a class="back" href="index.html#games">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div><div class="case-links">{links}</div></div>{lead}<div class="case-sections">{sections}</div><a class="next-project" href="{nextp['id']}.html"><div class="eyebrow">{t('下一个项目','NEXT PROJECT')}</div><h2>{nextp['name']}</h2><span>{t('继续探索','Keep exploring')}</span></a></main>'''
+    body=f'''<main id="main" class="case"><section class="case-hero">{backdrop}<div class="wrap case-hero-content"><a class="back" href="index.html#games">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div>{project_links}</div></div></section><div class="wrap case-content">{lead}<div class="case-sections">{sections}</div><a class="next-project" href="{nextp['id']}.html"><div class="eyebrow">{t('下一个项目','NEXT PROJECT')}</div><h2>{nextp['name']}</h2><span>{t('继续探索','Keep exploring')}</span></a></div></main>'''
     (D/f'{p["id"]}.html').write_text(document(p['name'],body,True),encoding='utf-8')
 
 (ROOT/'content.json').write_text(json.dumps(projects,ensure_ascii=False,indent=2),encoding='utf-8')
