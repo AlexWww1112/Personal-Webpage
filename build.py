@@ -82,7 +82,8 @@ def footer():
 def document(title,body,case=False):
     style_version = hashlib.sha256((D/'style.css').read_bytes()).hexdigest()[:12]
     script_version = hashlib.sha256((D/'app.js').read_bytes()).hexdigest()[:12]
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js?v={script_version}" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
+    icon_version = hashlib.sha256((D/'assets/site-icon.png').read_bytes()).hexdigest()[:12]
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" type="image/png" href="assets/site-icon.png?v={icon_version}"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js?v={script_version}" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
 
 def card(p):
     if p['cover']:
