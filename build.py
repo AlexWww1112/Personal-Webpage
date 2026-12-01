@@ -10,7 +10,7 @@ def t(zh, en, tag='span', cls=''):
 
 projects = [
 dict(id='shadow-anchor', name='Shadow Anchor', kind='digital', year='2026', engine='Unity',
-     type=['回合制潜行解谜','Turn-based stealth puzzle'], role=['游戏设计 / 开发','Game design / Development'],
+     type=['回合制策略','Turn-based strategy'], role=['游戏设计 / 开发','Game design / Development'],
      short=['把未来的位置，变成当下的策略。','Make a future position part of the present decision.'],
      intro=['观察巡逻，布置标记，在三个敌人回合后传送。围绕延迟传送设计的潜行解谜游戏，包含十二个手工关卡。','Study patrols, place a marker, and teleport after three enemy turns. A stealth puzzle game built around delayed teleportation, across twelve handcrafted levels.'],
      cover='shadow-14.webp', images=[('shadow-14.webp','将巡逻、平台与机关组合的关卡。','A level combining patrols, platforms, and mechanisms.'),('shadow-22.webp','自制网格关卡编辑器，用于快速调整场景与机制。','A custom grid-based editor for revising encounters and mechanisms.')],
@@ -42,7 +42,7 @@ dict(id='black-market', name='Black Market', kind='tabletop', year='2025–2026'
         '早期测试里，玩家倾向于储存资源，等待别人先翻牌。我引入专门的翻转与旋转资源，减轻准备行动与购买之间的直接冲突，同时保留彩色资源也可用于准备的灵活性。团队共同测试，再讨论各版本的问题与调整。',
         'Early tests showed players saving resources and waiting for someone else to reveal a card. I introduced dedicated Flip & Rotate cards to reduce the conflict between preparing an opportunity and saving for a purchase, while keeping colored resources usable for preparation. We tested together and discussed revisions as a team.')]),
 dict(id='tracezero', name='TraceZERO', kind='digital', year='2025', engine='Unity',
-     type=['推箱子 / 叙事解谜','Box-pushing / Narrative puzzle'], role=['游戏 / 关卡 / 叙事设计','Game / Level / Narrative design'],
+     type=['推箱子解谜','Box-pushing puzzle'], role=['游戏 / 关卡 / 叙事设计','Game / Level / Narrative design'],
      short=['在 0 和 1 之间，寻找被抹去的真相。','Find an erased truth between zero and one.'],
      intro=['在电脑内部移动、推动二进制方块，沿文件留下的线索追查 Project ZERO。用少量状态规则，构建空间推理与叙事探索。','Push binary boxes through a computer’s circuit-like spaces and follow a trail of files into Project ZERO. A small set of state-changing rules connects spatial reasoning with narrative discovery.'],
      cover='trace-0.webp', images=[('trace-6.webp','关卡设计布局：路线规划需要同时保留后续推箱子的站位。','A level layout that preserves the positions needed for later pushes.'),('trace-1.webp','TraceZERO 项目海报。','TraceZERO project poster.')],
@@ -61,7 +61,7 @@ dict(id='jelly-battle', name='Totally Serious Jelly Battle', kind='digital', yea
      type=['果冻主题战斗模拟器','Jelly-themed battle simulator'], role=['单位 / 系统 / 部分关卡设计','Unit / System / Selected level design'],
      short=['预算之内的战术，碰撞之间的幽默。','Tactical budgets. Comedic collisions.'],
      intro=['在西山居 SEED 培训期间，与设计师和程序员合作完成的果冻主题战斗模拟原型。围绕单位选择、部署和弹性碰撞展开。','A jelly-themed battle simulator prototype built with designers and programmers during the SEED training program at Amazing Seasun Games, centered on unit selection, deployment, and bouncy collisions.'],
-     cover=None,images=[],links=[],
+     cover='jelly-battle-cover.jpg',images=[],links=[],
      sections=[('我的工作','My contribution','用单位和配置构建战术选择。','Build tactical choices through units and placement.',
      '我参与单位与系统设计，设计大部分单位类型、配置单位数值，并制作两张地图及部分教程关卡。项目在约三周内以 Unreal Engine 5 完成可玩 Demo，探索有限预算下的单位组合与部署。',
      'I worked on unit and system design, designed most unit types, configured their statistics, and created two maps and selected tutorial levels. The team built a playable Unreal Engine 5 demo in about three weeks, exploring combinations and placement within a limited budget.'),
@@ -74,18 +74,17 @@ EMAIL_ZH = '1020050806@qq.com'
 EMAIL_EN = 'qw2444@nyu.edu'
 MAIL_ICON = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>'
 
-def email_link(icon=False):
-    content = MAIL_ICON if icon else EMAIL_ZH
-    cls = 'email-icon' if icon else 'email-address'
-    text_attr = '' if icon else ' data-email-text'
-    return f'<a class="{cls}" data-email{text_attr} href="mailto:{EMAIL_ZH}" aria-label="发送邮件至 {EMAIL_ZH}" title="{EMAIL_ZH}">{content}</a>'
+def email_link(icon=False, address=EMAIL_ZH):
+    if icon:
+        return f'<a class="email-icon" data-email href="mailto:{EMAIL_ZH}" aria-label="发送邮件至 {EMAIL_ZH}" title="{EMAIL_ZH}">{MAIL_ICON}</a>'
+    return f'<a class="email-address" href="mailto:{address}" aria-label="{address}">{address}</a>'
 
 def header(case=False):
     home='index.html' if case else ''
     return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><a href="{home}#games">{t('游戏','Games')}</a><button class="lang" type="button" aria-label="Switch language">EN</button>{email_link(icon=True)}</nav></header>'''
 
 def footer():
-    return f'''<footer class="wrap footer"><div class="footer-meta"><span>© 2026 Qicheng Wu</span><a href="#top">{t('回到顶部','Back to top')}</a></div><div class="footer-email">{email_link()}</div></footer>'''
+    return f'''<footer class="wrap footer"><a class="back-top" href="#top">{t('返回顶部','Back to top')}</a></footer>'''
 
 def document(title,body,case=False):
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
@@ -93,13 +92,13 @@ def document(title,body,case=False):
 def card(p):
     if p['cover']:
         visual = f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])} 游戏画面" loading="lazy">'
-        art_cls = 'project-art'
+        art_cls = 'project-art jelly-cover' if p['id']=='jelly-battle' else 'project-art'
     else:
         visual = '<span class="type-card-title">TOTALLY SERIOUS<br>JELLY BATTLE</span>'
         art_cls = 'project-art type-card jelly-battle'
-    return f'''<article class="project"><a class="{art_cls}" href="{p['id']}.html">{visual}<span class="art-label">{p['engine']} / {p['year']}</span><span class="open-label">{t('查看项目','View project')}</span></a><div class="project-info"><div class="eyebrow">{t(*p['type'])}</div><h3><a href="{p['id']}.html">{p['name']}</a></h3>{t(*p['short'],tag='p')}<div class="project-role">{t(*p['role'])}</div></div></article>'''
+    return f'''<article class="project"><a class="{art_cls}" href="{p['id']}.html">{visual}<span class="art-label">{p['engine']} / {p['year']}</span><span class="open-label">{t('查看项目','View project')}</span></a><div class="project-info"><div class="eyebrow">{t(*p['type'])}</div><h3><a href="{p['id']}.html">{p['name']}</a></h3>{t(*p['short'],tag='p')}</div></article>'''
 
-home=f'''<main id="main"><section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">{t('关于我','About')}</div><h1>Qicheng Wu</h1><div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h2>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h2>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity</span><span>Unreal Engine 5</span></div><div class="about-email">{email_link()}</div></div></div></section><section class="games wrap" id="games"><h2>{t('游戏作品','Games')}</h2><div class="project-grid">{''.join(card(p) for p in projects)}</div></section></main>'''
+home=f'''<main id="main"><section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">{t('关于我','About')}</div><h1>Qicheng Wu</h1><div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h2>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h2>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity</span><span>Unreal Engine 5</span></div><div class="about-email">{email_link(address=EMAIL_EN)}{email_link(address=EMAIL_ZH)}</div></div></div></section><section class="games wrap" id="games"><h2>{t('游戏作品','Games')}</h2><div class="project-grid">{''.join(card(p) for p in projects)}</div></section></main>'''
 (D/'index.html').write_text(document('Game Design Portfolio',home),encoding='utf-8')
 
 for i,p in enumerate(projects):

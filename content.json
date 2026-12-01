@@ -6,8 +6,8 @@
     "year": "2026",
     "engine": "Unity",
     "type": [
-      "回合制潜行解谜",
-      "Turn-based stealth puzzle"
+      "回合制策略",
+      "Turn-based strategy"
     ],
     "role": [
       "游戏设计 / 开发",
@@ -159,8 +159,8 @@
     "year": "2025",
     "engine": "Unity",
     "type": [
-      "推箱子 / 叙事解谜",
-      "Box-pushing / Narrative puzzle"
+      "推箱子解谜",
+      "Box-pushing puzzle"
     ],
     "role": [
       "游戏 / 关卡 / 叙事设计",
@@ -253,7 +253,7 @@
       "在西山居 SEED 培训期间，与设计师和程序员合作完成的果冻主题战斗模拟原型。围绕单位选择、部署和弹性碰撞展开。",
       "A jelly-themed battle simulator prototype built with designers and programmers during the SEED training program at Amazing Seasun Games, centered on unit selection, deployment, and bouncy collisions."
     ],
-    "cover": null,
+    "cover": "jelly-battle-cover.jpg",
     "images": [],
     "links": [],
     "sections": [
