@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 D = ROOT
 
 def t(zh, en, tag='span', cls=''):
-    return f'<{tag} class="{cls}" data-zh="{escape(zh, quote=True)}" data-en="{escape(en, quote=True)}">{escape(zh)}</{tag}>'
+    return f'<{tag} class="{cls}">{escape(en)}</{tag}>'
 
 projects = [
 dict(id='shadow-anchor', name='Shadow Anchor', kind='digital', year='2026', engine='Unity',
@@ -75,15 +75,15 @@ EMAIL_ZH = '1020050806@qq.com'
 EMAIL_EN = 'qw2444@nyu.edu'
 MAIL_ICON = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>'
 
-def email_link(icon=False, address=EMAIL_ZH):
+def email_link(icon=False, address=EMAIL_EN):
     if icon:
-        return f'<a class="email-icon" data-email href="mailto:{EMAIL_ZH}" aria-label="发送邮件至 {EMAIL_ZH}" title="{EMAIL_ZH}">{MAIL_ICON}</a>'
+        return f'<a class="email-icon" href="mailto:{EMAIL_EN}" aria-label="Email {EMAIL_EN}" title="{EMAIL_EN}">{MAIL_ICON}</a>'
     return f'<a class="email-address" href="mailto:{address}" aria-label="{address}">{address}</a>'
 
 def header(case=False):
     home='index.html' if case else ''
     project_links=''.join(f'<a href="{p["id"]}.html">{escape(p["name"])}</a>' for p in projects)
-    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><div class="site-header"><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><div class="games-nav"><button class="games-toggle" type="button" aria-expanded="false" aria-controls="games-dropdown">{t('游戏','Games')}<svg class="menu-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="games-dropdown" id="games-dropdown" hidden><a class="all-games" href="{home}#games">{t('全部作品','All games')}</a>{project_links}</div></div><button class="lang" type="button" aria-label="Switch language">EN</button>{email_link(icon=True)}</nav></header></div>'''
+    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><div class="site-header"><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><div class="games-nav"><button class="games-toggle" type="button" aria-expanded="false" aria-controls="games-dropdown">{t('游戏','Games')}<svg class="menu-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="games-dropdown" id="games-dropdown" hidden><a class="all-games" href="{home}#games">{t('全部作品','All games')}</a>{project_links}</div></div>{email_link(icon=True)}</nav></header></div>'''
 
 def footer():
     return f'''<footer class="wrap footer"><a class="brand footer-brand" href="index.html">Qicheng Wu</a><div class="footer-emails">{email_link(address=EMAIL_EN)}{email_link(address=EMAIL_ZH)}</div><a class="back-top" href="#top">{t('返回顶部','Back to top')}</a></footer>'''
@@ -91,11 +91,11 @@ def footer():
 def document(title,body,case=False):
     style_version = hashlib.sha256((D/'style.css').read_bytes()).hexdigest()[:12]
     script_version = hashlib.sha256((D/'app.js').read_bytes()).hexdigest()[:12]
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js?v={script_version}" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js?v={script_version}" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
 
 def card(p):
     if p['cover']:
-        visual = f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])} 游戏画面" loading="lazy">'
+        visual = f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])} gameplay" loading="lazy">'
         art_cls = 'project-art jelly-cover' if p['id']=='jelly-battle' else 'project-art'
     else:
         visual = '<span class="type-card-title">TOTALLY SERIOUS<br>JELLY BATTLE</span>'
@@ -113,7 +113,7 @@ for i,p in enumerate(projects):
         image=''
         if j<len(p['images']):
             src,zhcap,encap=p['images'][j]
-            image=f'<figure><img src="assets/{src}" alt="{escape(zhcap)}" loading="lazy"><figcaption>{t(zhcap,encap)}</figcaption></figure>'
+            image=f'<figure><img src="assets/{src}" alt="{escape(encap)}" loading="lazy"><figcaption>{t(zhcap,encap)}</figcaption></figure>'
         sections+=f'<section class="case-section"><div class="eyebrow accent">{t(zhlabel,enlabel)}</div><div><h2>{t(zhtitle,entitle)}</h2>{t(zhbody,enbody,tag="p",cls="case-copy")}{image}</div></section>'
     nextp=projects[(i+1)%len(projects)]
     body=f'''<main id="main" class="case wrap"><a class="back" href="index.html#games">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div><div class="case-links">{links}</div></div>{lead}<div class="case-sections">{sections}</div><a class="next-project" href="{nextp['id']}.html"><div class="eyebrow">{t('下一个项目','NEXT PROJECT')}</div><h2>{nextp['name']}</h2><span>{t('继续探索','Keep exploring')}</span></a></main>'''
