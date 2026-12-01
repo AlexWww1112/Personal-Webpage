@@ -22,18 +22,8 @@
       "Study patrols, place a marker, and teleport after three enemy turns. A stealth puzzle game built around delayed teleportation, across twelve handcrafted levels."
     ],
     "cover": "shadow-14.webp",
-    "images": [
-      [
-        "shadow-14.webp",
-        "将巡逻、平台与机关组合的关卡。",
-        "A level combining patrols, platforms, and mechanisms."
-      ],
-      [
-        "shadow-22.webp",
-        "自制网格关卡编辑器，用于快速调整场景与机制。",
-        "A custom grid-based editor for revising encounters and mechanisms."
-      ]
-    ],
+    "images": [],
+    "design_template": "templates/shadow-anchor-design.html",
     "trailer": "bEHjHlO8ooE",
     "links": [
       [
@@ -42,32 +32,7 @@
         "https://alexwwwu.itch.io/shadow-anchor"
       ]
     ],
-    "sections": [
-      [
-        "设计问题",
-        "Design question",
-        "如何用规划而非反应速度，制造紧张感？",
-        "How can planning create tension?",
-        "最初的方案允许玩家提前排队多回合行动，并获得额外行动点。但更长的行动序列让玩家同时追踪巡逻、路线和奖励，早期的一次变化也可能推翻后续计划。我把它收束为一个延迟生效的目的地：保留对未来的承诺，同时允许玩家在等待期间继续行动。",
-        "The first concept let players queue future turns for bonus action points. Longer sequences made patrols, routes, and rewards harder to track, while one early change could invalidate later actions. I replaced the queue with a single delayed destination, preserving commitment while letting players act during the countdown."
-      ],
-      [
-        "我的工作",
-        "My contribution",
-        "让同一条规则，逐步产生新的决策。",
-        "One mechanic, evolving decisions.",
-        "我负责玩法与关卡设计、Unity 开发、测试和迭代，也制作了网格关卡编辑器。十二关按基础潜行、护盾、平台和机关组合逐步展开。传送不仅用于抵达目标，还可以与移动平台、护盾及多目标顺序结合，让等待的回合同时完成其他任务。",
-        "I handled gameplay and level design, Unity development, playtesting, and revisions, and built a grid-based level editor. Twelve levels progress from basic stealth through shields, platforms, and combined mechanisms. Teleportation can coordinate with moving platforms or another encounter, letting the countdown overlap with useful actions."
-      ],
-      [
-        "测试与迭代",
-        "Playtesting & iteration",
-        "调整失败的代价，也是在设计难度。",
-        "Design the cost of learning.",
-        "两轮测试促成了几项关键调整：用关卡内提示替代独立操作说明，移除第二关的一名敌人，并替换过大的最终关卡。玩家在后期失败后要重复过长的流程，因此我缩小最终遭遇，并开放更多恢复路线，让失败后的理解有机会转化为进步。",
-        "Two rounds of testing led to contextual tutorials, one fewer enemy in Level 2, and a replacement for the oversized final map. Late failures demanded too much repetition. I reduced the final encounter and opened recovery routes so players could apply what a failed attempt taught them."
-      ]
-    ]
+    "sections": []
   },
   {
     "id": "jelly-battle",
