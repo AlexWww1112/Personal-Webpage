@@ -101,45 +101,10 @@
       "Six market slots, two dice, and cards facing different players. A competitive game for two or four players about individual rivalry over shared opportunities."
     ],
     "cover": "black-0.webp",
-    "images": [
-      [
-        "black-0.webp",
-        "共享市场与红黑资源卡。卡牌朝向决定购买权限。",
-        "The shared market and resource cards. Orientation determines access."
-      ],
-      [
-        "black-1.webp",
-        "实体原型的桌面测试。",
-        "Playtesting the physical prototype."
-      ]
-    ],
+    "images": [],
+    "design_template": "templates/black-market-design.html",
     "links": [],
-    "sections": [
-      [
-        "设计问题",
-        "Design question",
-        "如何保留朝向机制，又减少记忆负担？",
-        "Preserve orientation. Reduce memorization.",
-        "队友的早期原型使用塔罗牌的正逆位与多种独立效果。测试中，玩家难以记住效果，而过度简化又削弱了朝向的意义。我提出把朝向改为购买权限：只有面向自己一侧的明牌可以买，旋转卡牌就能转移机会。",
-        "My teammate’s early Tarot prototypes used upright and reversed cards with many individual effects. Players struggled to remember them, but simplifying them away weakened orientation. I proposed making orientation a rule about purchasing access: only face-up cards facing your side are available to buy."
-      ],
-      [
-        "我的工作",
-        "My contribution",
-        "与身边的人共享机会，却各自争取胜利。",
-        "Shared access. Individual competition.",
-        "团队由两名游戏设计师与一名 UI 设计师组成。我提出最终版本，把朝向、六槽棋盘、骰子、资源与可购买能力结合起来。同侧玩家可以购买相同的牌，但各自计分；为自己准备机会，也可能让邻座先获利。",
-        "Our team had two game designers and one UI designer. I proposed the final version combining orientation, a six-slot board, dice, resources, and purchasable abilities. Players on the same side share access but score individually, so preparing an opportunity for yourself may also benefit your neighbor."
-      ],
-      [
-        "测试与迭代",
-        "Playtesting & iteration",
-        "让揭示信息成为值得做的选择。",
-        "Make revealing information worthwhile.",
-        "早期测试里，玩家倾向于储存资源，等待别人先翻牌。我引入专门的翻转与旋转资源，减轻准备行动与购买之间的直接冲突，同时保留彩色资源也可用于准备的灵活性。团队共同测试，再讨论各版本的问题与调整。",
-        "Early tests showed players saving resources and waiting for someone else to reveal a card. I introduced dedicated Flip & Rotate cards to reduce the conflict between preparing an opportunity and saving for a purchase, while keeping colored resources usable for preparation. We tested together and discussed revisions as a team."
-      ]
-    ]
+    "sections": []
   },
   {
     "id": "tracezero",

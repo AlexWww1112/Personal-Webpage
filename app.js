@@ -31,4 +31,36 @@
   gamesNav.addEventListener('focusout', event => {
     if (!gamesNav.contains(event.relatedTarget)) setMenuOpen(false);
   });
+  document.querySelectorAll('[data-market-demo]').forEach(demo => {
+    const card = demo.querySelector('[data-market-card]');
+    const output = demo.querySelector('[data-market-access]');
+    const flipButton = demo.querySelector('[data-market-action="flip"]');
+    const rotateButton = demo.querySelector('[data-market-action="rotate"]');
+    let faceUp = true;
+    let side = 'A';
+    const render = () => {
+      card.dataset.face = faceUp ? 'up' : 'down';
+      card.style.transform = `rotate(${side === 'A' ? 0 : 180}deg)`;
+      card.setAttribute('aria-label', `${faceUp ? 'Face-up point card, 3 points' : 'Face-down point card'}, facing Side ${side}`);
+      flipButton.textContent = faceUp ? 'Turn face down' : 'Reveal card';
+      rotateButton.disabled = !faceUp;
+      ['A', 'B'].forEach(value => {
+        const eligible = faceUp && side === value;
+        demo.querySelector(`[data-market-side="${value}"]`).classList.toggle('is-eligible', eligible);
+        demo.querySelector(`[data-market-status="${value}"]`).textContent = eligible ? 'Eligible to buy' : 'Cannot buy';
+      });
+      output.textContent = faceUp
+        ? `Facing Side ${side}: ${side}1 and ${side}2 may buy; each player keeps their own rewards.`
+        : `Face down: neither side can buy. The card still faces Side ${side}.`;
+    };
+    demo.addEventListener('click', event => {
+      const button = event.target.closest('[data-market-action]');
+      if (!button || !demo.contains(button)) return;
+      if (button.dataset.marketAction === 'flip') faceUp = !faceUp;
+      if (button.dataset.marketAction === 'rotate' && faceUp) side = side === 'A' ? 'B' : 'A';
+      if (button.dataset.marketAction === 'reset') { faceUp = true; side = 'A'; }
+      render();
+    });
+    render();
+  });
 })();
