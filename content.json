@@ -232,48 +232,6 @@
     ]
   },
   {
-    "id": "pneuma",
-    "name": "Pneuma",
-    "kind": "narrative",
-    "year": "2026",
-    "engine": "Unity",
-    "type": [
-      "短篇叙事 / Game Jam",
-      "Short narrative / Game Jam"
-    ],
-    "role": [
-      "游戏设计 / 开发",
-      "Game design / Development"
-    ],
-    "short": [
-      "面具之下，选择如何回应他人。",
-      "Choose how to respond from behind a mask."
-    ],
-    "intro": [
-      "以面具选择回应生活情境的短篇叙事游戏。在一次四十八小时 Game Jam 中，探索选择、情绪与声音反馈之间的关系。",
-      "A short narrative game that responds to encounters through mask selection. Developed during a 48-hour Game Jam, exploring the relationship between choices, emotion, and audio feedback."
-    ],
-    "cover": null,
-    "images": [],
-    "links": [
-      [
-        "项目笔记",
-        "Project notes",
-        "https://app.notion.com/p/302e95e874c88049a462cde6a1601b4a"
-      ]
-    ],
-    "sections": [
-      [
-        "项目探索",
-        "Project exploration",
-        "用可感知的反馈承载选择。",
-        "Let the player feel the consequences.",
-        "项目以戴上不同面具作为选择方式，用呼吸、声音和画面变化表达内在状态。我的工作包括游戏设计、Unity 中的玩法与叙事流程实现，以及在 Game Jam 的时间限制内搭建、测试和调试代码框架。",
-        "Mask selection becomes the player’s response, with breathing, sound, and visual changes expressing internal states. My work included game design and implementing gameplay and narrative flow in Unity, rapidly building, testing, and debugging the framework within the Game Jam schedule."
-      ]
-    ]
-  },
-  {
     "id": "jelly-battle",
     "name": "Totally Serious Jelly Battle",
     "kind": "digital",

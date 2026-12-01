@@ -57,14 +57,6 @@ dict(id='tracezero', name='TraceZERO', kind='digital', year='2025', engine='Unit
        ('测试与迭代','Playtesting & iteration','先让玩家读懂空间，再让规则提出挑战。','Make the space readable before challenging the player.',
         '测试发现地图边界与路线不够清晰。团队调整视觉线索以加强空间可读性，并把教程提示改为红色，使其从以白色和青色为主的环境中脱颖而出。文件叙事则把玩家的前进与调查逐步联系起来。',
         'Playtests revealed unclear boundaries and difficult-to-read routes. We adjusted visual cues and changed tutorial prompts to red to stand out from the white and cyan environment. The file trail connects progress through the puzzle world with the unfolding investigation.')]),
-dict(id='pneuma', name='Pneuma', kind='narrative', year='2026', engine='Unity',
-     type=['短篇叙事 / Game Jam','Short narrative / Game Jam'], role=['游戏设计 / 开发','Game design / Development'],
-     short=['面具之下，选择如何回应他人。','Choose how to respond from behind a mask.'],
-     intro=['以面具选择回应生活情境的短篇叙事游戏。在一次四十八小时 Game Jam 中，探索选择、情绪与声音反馈之间的关系。','A short narrative game that responds to encounters through mask selection. Developed during a 48-hour Game Jam, exploring the relationship between choices, emotion, and audio feedback.'],
-     cover=None,images=[],links=[('项目笔记','Project notes','https://app.notion.com/p/302e95e874c88049a462cde6a1601b4a')],
-     sections=[('项目探索','Project exploration','用可感知的反馈承载选择。','Let the player feel the consequences.',
-     '项目以戴上不同面具作为选择方式，用呼吸、声音和画面变化表达内在状态。我的工作包括游戏设计、Unity 中的玩法与叙事流程实现，以及在 Game Jam 的时间限制内搭建、测试和调试代码框架。',
-     'Mask selection becomes the player’s response, with breathing, sound, and visual changes expressing internal states. My work included game design and implementing gameplay and narrative flow in Unity, rapidly building, testing, and debugging the framework within the Game Jam schedule.')]),
 dict(id='jelly-battle', name='Totally Serious Jelly Battle', kind='digital', year='2026', engine='Unreal Engine 5',
      type=['果冻主题战斗模拟器','Jelly-themed battle simulator'], role=['单位 / 系统 / 部分关卡设计','Unit / System / Selected level design'],
      short=['预算之内的战术，碰撞之间的幽默。','Tactical budgets. Comedic collisions.'],
@@ -78,28 +70,41 @@ dict(id='jelly-battle', name='Totally Serious Jelly Battle', kind='digital', yea
      'The team moved from 2D in Unity to 3D in Unreal and later replaced the roguelike direction with predefined levels. The experience sharpened my attention to shared decisions about implementation costs, core goals, and priorities, and to the distinction between test-led iteration and repeated changes in direction.')])
 ]
 
+EMAIL_ZH = '1020050806@qq.com'
+EMAIL_EN = 'qw2444@nyu.edu'
+MAIL_ICON = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>'
+
+def email_link(icon=False):
+    content = MAIL_ICON if icon else EMAIL_ZH
+    cls = 'email-icon' if icon else 'email-address'
+    text_attr = '' if icon else ' data-email-text'
+    return f'<a class="{cls}" data-email{text_attr} href="mailto:{EMAIL_ZH}" aria-label="发送邮件至 {EMAIL_ZH}" title="{EMAIL_ZH}">{content}</a>'
+
 def header(case=False):
     home='index.html' if case else ''
-    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><header class="header wrap"><a class="brand" href="index.html" aria-label="Qicheng Wu home"><span class="monogram">qw<span>✳</span></span><span class="brand-name">QICHENG WU</span></a><nav aria-label="Main navigation"><a href="{home}#work">{t('作品','Work')}</a><a href="{home}#about">{t('关于','About')}</a><a href="mailto:qw2444@nyu.edu">{t('联系','Contact')}</a><button class="lang" type="button" aria-label="Switch language">EN</button></nav></header>'''
+    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><a href="{home}#games">{t('游戏','Games')}</a><button class="lang" type="button" aria-label="Switch language">EN</button>{email_link(icon=True)}</nav></header>'''
 
 def footer():
-    return f'''<footer class="wrap footer"><span>© 2026 Qicheng Wu</span><span>{t('游戏设计 · 从规则到体验','Game design · From rules to experience')}</span><a href="#top">{t('回到顶部','Back to top')}</a></footer>'''
+    return f'''<footer class="wrap footer"><div class="footer-meta"><span>© 2026 Qicheng Wu</span><a href="#top">{t('回到顶部','Back to top')}</a></div><div class="footer-email">{email_link()}</div></footer>'''
 
 def document(title,body,case=False):
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
 
-def card(p,featured=False):
-    return f'''<article class="project {'featured' if featured else ''}" data-kind="{p['kind']}"><a class="project-art" href="{p['id']}.html"><img src="assets/{p['cover']}" alt="{escape(p['name'])} 游戏画面" loading="lazy"><span class="art-label">{p['engine']} / {p['year']}</span><span class="open-label">{t('查看项目','View project')}</span></a><div class="project-info"><div><div class="eyebrow">{t(*p['type'])}</div><h3><a href="{p['id']}.html">{p['name']}</a></h3>{t(*p['short'],tag='p')}</div><div class="project-role">{t(*p['role'])}</div></div></article>'''
+def card(p):
+    if p['cover']:
+        visual = f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])} 游戏画面" loading="lazy">'
+        art_cls = 'project-art'
+    else:
+        visual = '<span class="type-card-title">TOTALLY SERIOUS<br>JELLY BATTLE</span>'
+        art_cls = 'project-art type-card jelly-battle'
+    return f'''<article class="project"><a class="{art_cls}" href="{p['id']}.html">{visual}<span class="art-label">{p['engine']} / {p['year']}</span><span class="open-label">{t('查看项目','View project')}</span></a><div class="project-info"><div class="eyebrow">{t(*p['type'])}</div><h3><a href="{p['id']}.html">{p['name']}</a></h3>{t(*p['short'],tag='p')}<div class="project-role">{t(*p['role'])}</div></div></article>'''
 
-home=f'''<main id="main"><section class="hero wrap"><div class="hero-top"><div><div class="eyebrow accent">GAME DESIGN PORTFOLIO</div><h1>{t('用规则，创造','Crafting play.')}<br>{t('值得探索的选择。','Shaping choices.',cls='serif')}</h1></div><div class="hero-note"><span class="spark" aria-hidden="true">✳</span>{t('Qicheng Wu / 游戏设计与开发','Qicheng Wu / Game design & development',tag='p')}<p class="muted">{t('关注游戏系统、关卡设计与玩家决策。在原型与测试中，让想法变成可以体验的作品。','Exploring systems, levels, and player decisions. Turning ideas into playable experiences through prototyping and playtesting.')}</p><a class="text-link" href="#work">{t('浏览作品','Explore my work')}</a></div></div><a class="hero-image" href="shadow-anchor.html"><img src="assets/shadow-14.webp" fetchpriority="high" alt="Shadow Anchor 俯视关卡，包含巡逻敌人、平台与红色危险区域"><div class="hero-caption"><span>SHADOW ANCHOR</span><span>{t('回合制潜行 / 延迟传送','Turn-based stealth / Delayed teleportation')}</span></div><span class="hero-sticker">{t('下一步，提前想。','Think a few turns ahead.')}</span></a><div class="hero-bottom"><span>{t('系统设计 / 关卡设计 / 原型开发','Systems / Levels / Prototypes')}</span><span>SELECTED WORK · 2025–2026</span></div></section>
-<section class="work wrap" id="work"><div class="section-head"><div><div class="eyebrow accent">SELECTED WORK</div><h2>{t('机制里的可能性。','Possibilities in play.')}</h2></div><p>{t('从数字解谜到实体桌游，探索规则如何塑造选择。','From digital puzzles to tabletop games, exploring how rules shape choices.')}</p></div><div class="filters" role="group" aria-label="Project category"><button type="button" data-filter="all" class="active" aria-pressed="true">{t('全部作品','All work')}</button><button type="button" data-filter="digital" aria-pressed="false">{t('数字游戏','Digital games')}</button><button type="button" data-filter="tabletop" aria-pressed="false">{t('实体桌游','Tabletop')}</button><button type="button" data-filter="narrative" aria-pressed="false">{t('叙事实验','Narrative')}</button><span id="filter-count" aria-live="polite"></span></div><div class="project-grid">{''.join(card(p,i==0) for i,p in enumerate(projects[:3]))}</div><div class="other-work"><div class="eyebrow">{t('更多探索','MORE EXPLORATIONS')}</div>{''.join(f'<article class="experiment" data-kind="{p["kind"]}"><div class="experiment-type">{p["engine"]}<br>{p["year"]}</div><div><h3><a href="{p["id"]}.html">{p["name"]}</a></h3>{t(*p["short"],tag="p")}</div><a class="outline-link" href="{p["id"]}.html">{t("了解项目","Explore project")}</a></article>' for p in projects[3:])}</div></section>
-<section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">ABOUT THE DESIGNER</div><h2>Qicheng Wu<span class="accent">.</span></h2><div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h3>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h3>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity / C#</span><span>Unreal Engine 5</span><span>{t('关卡与系统设计','Level & system design')}</span><span>{t('原型与玩家测试','Prototyping & playtesting')}</span></div></div></div></section>
-<section class="contact wrap"><div class="eyebrow">LET’S TALK ABOUT GAMES</div><h2>{t('从一个好问题开始。','Start with a good question.')}</h2><a href="mailto:qw2444@nyu.edu">qw2444@nyu.edu</a><p class="muted">{t('欢迎交流游戏、设计与新的合作想法。','For conversations about games, design, and new collaborations.')}</p></section></main>'''
+home=f'''<main id="main"><section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">{t('关于我','About')}</div><h1>Qicheng Wu</h1><div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h2>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h2>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity / C#</span><span>Unreal Engine 5</span><span>{t('关卡与系统设计','Level & system design')}</span><span>{t('原型与玩家测试','Prototyping & playtesting')}</span></div><div class="about-email">{email_link()}</div></div></div></section><section class="games wrap" id="games"><h2>{t('游戏作品','Games')}</h2><div class="project-grid">{''.join(card(p) for p in projects)}</div></section></main>'''
 (D/'index.html').write_text(document('Game Design Portfolio',home),encoding='utf-8')
 
 for i,p in enumerate(projects):
     links=''.join(f'<a class="{"button" if j==0 else "outline-link"}" href="{url}" target="_blank" rel="noopener noreferrer">{t(zh,en)}</a>' for j,(zh,en,url) in enumerate(p['links']))
-    lead=f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])}" class="case-cover">' if p['cover'] else f'<div class="type-cover {p["id"]}" aria-hidden="true"><span>{"PNEUMA" if p["id"]=="pneuma" else "TOTALLY<br>SERIOUS<br>JELLY BATTLE"}</span></div>'
+    lead=f'<img src="assets/{p["cover"]}" alt="{escape(p["name"])}" class="case-cover">' if p['cover'] else f'<div class="type-cover {p["id"]}" aria-hidden="true"><span>{"TOTALLY<br>SERIOUS<br>JELLY BATTLE"}</span></div>'
     sections=''
     for j,(zhlabel,enlabel,zhtitle,entitle,zhbody,enbody) in enumerate(p['sections']):
         image=''
@@ -108,8 +113,8 @@ for i,p in enumerate(projects):
             image=f'<figure><img src="assets/{src}" alt="{escape(zhcap)}" loading="lazy"><figcaption>{t(zhcap,encap)}</figcaption></figure>'
         sections+=f'<section class="case-section"><div class="eyebrow accent">{t(zhlabel,enlabel)}</div><div><h2>{t(zhtitle,entitle)}</h2>{t(zhbody,enbody,tag="p",cls="case-copy")}{image}</div></section>'
     nextp=projects[(i+1)%len(projects)]
-    body=f'''<main id="main" class="case wrap"><a class="back" href="index.html#work">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div><div class="case-links">{links}</div></div>{lead}<div class="case-sections">{sections}</div><a class="next-project" href="{nextp['id']}.html"><div class="eyebrow">{t('下一个项目','NEXT PROJECT')}</div><h2>{nextp['name']}</h2><span>{t('继续探索','Keep exploring')}</span></a></main>'''
+    body=f'''<main id="main" class="case wrap"><a class="back" href="index.html#games">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div><div class="case-links">{links}</div></div>{lead}<div class="case-sections">{sections}</div><a class="next-project" href="{nextp['id']}.html"><div class="eyebrow">{t('下一个项目','NEXT PROJECT')}</div><h2>{nextp['name']}</h2><span>{t('继续探索','Keep exploring')}</span></a></main>'''
     (D/f'{p["id"]}.html').write_text(document(p['name'],body,True),encoding='utf-8')
 
 (ROOT/'content.json').write_text(json.dumps(projects,ensure_ascii=False,indent=2),encoding='utf-8')
-print('Built index and 5 project pages.')
+print(f'Built index and {len(projects)} project pages.')
