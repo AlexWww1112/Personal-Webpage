@@ -55,6 +55,6 @@
 .project-nav-link{display:block;min-width:0;padding:8px 0}
 .project-nav-link.next-project{text-align:right}
 .project-nav-label{display:block;font-size:1.5rem;letter-spacing:.035em;line-height:1.4;color:var(--muted);transition:color .2s}
-.project-nav-name{display:block;font-size:1.375rem;line-height:1.4;margin-top:12px;overflow-wrap:anywhere;color:var(--accent)}
+
 .project-nav-link:hover .project-nav-label{color:var(--accent)}
-@media(max-width:680px){.project-navigation{gap:20px;padding:28px 0 38px}.project-nav-label{font-size:1rem;min-height:2.8em;letter-spacing:.02em}.project-nav-name{font-size:1rem;margin-top:10px}}
+@media(max-width:680px){.project-navigation{gap:20px;padding:28px 0 38px}.project-nav-label{font-size:1rem;letter-spacing:.02em}}
