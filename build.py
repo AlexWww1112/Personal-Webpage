@@ -82,14 +82,16 @@ def email_link(icon=False, address=EMAIL_ZH):
 
 def header(case=False):
     home='index.html' if case else ''
-    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><a href="{home}#games">{t('游戏','Games')}</a><button class="lang" type="button" aria-label="Switch language">EN</button>{email_link(icon=True)}</nav></header>'''
+    project_links=''.join(f'<a href="{p["id"]}.html">{escape(p["name"])}</a>' for p in projects)
+    return f'''<a class="skip" href="#main">{t('跳至内容','Skip to content')}</a><div class="site-header"><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="{home}#about">{t('关于','About')}</a><div class="games-nav"><button class="games-toggle" type="button" aria-expanded="false" aria-controls="games-dropdown">{t('游戏','Games')}<svg class="menu-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="games-dropdown" id="games-dropdown" hidden><a class="all-games" href="{home}#games">{t('全部作品','All games')}</a>{project_links}</div></div><button class="lang" type="button" aria-label="Switch language">EN</button>{email_link(icon=True)}</nav></header></div>'''
 
 def footer():
     return f'''<footer class="wrap footer"><a class="back-top" href="#top">{t('返回顶部','Back to top')}</a></footer>'''
 
 def document(title,body,case=False):
     style_version = hashlib.sha256((D/'style.css').read_bytes()).hexdigest()[:12]
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
+    script_version = hashlib.sha256((D/'app.js').read_bytes()).hexdigest()[:12]
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js?v={script_version}" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
 
 def card(p):
     if p['cover']:
