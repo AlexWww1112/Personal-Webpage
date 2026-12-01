@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 
 ROOT = Path(__file__).resolve().parent
 D = ROOT
@@ -87,7 +88,8 @@ def footer():
     return f'''<footer class="wrap footer"><a class="back-top" href="#top">{t('返回顶部','Back to top')}</a></footer>'''
 
 def document(title,body,case=False):
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
+    style_version = hashlib.sha256((D/'style.css').read_bytes()).hexdigest()[:12]
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>{escape(title)} · Qicheng Wu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css?v={style_version}"><script src="app.js" defer></script></head><body id="top">{header(case)}{body}{footer()}</body></html>'''
 
 def card(p):
     if p['cover']:
