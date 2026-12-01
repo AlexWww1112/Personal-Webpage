@@ -15,4 +15,4 @@
 
 .about-email{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.art-label{font-style:normal;transform:none}.back-top{font-size:.9375rem;color:var(--muted);border-bottom:1px solid #59664b;padding-bottom:3px}.back-top:hover{color:var(--accent)}
 
-.jelly-cover img{object-fit:contain}.jelly-cover .art-label{top:auto;bottom:15px}
+.jelly-cover img{object-fit:contain}
