@@ -199,18 +199,8 @@
       "Push binary boxes through a computer’s circuit-like spaces and follow a trail of files into Project ZERO. A small set of state-changing rules connects spatial reasoning with narrative discovery."
     ],
     "cover": "trace-0.webp",
-    "images": [
-      [
-        "trace-6.webp",
-        "关卡设计布局：路线规划需要同时保留后续推箱子的站位。",
-        "A level layout that preserves the positions needed for later pushes."
-      ],
-      [
-        "trace-1.webp",
-        "TraceZERO 项目海报。",
-        "TraceZERO project poster."
-      ]
-    ],
+    "images": [],
+    "design_template": "templates/tracezero-design.html",
     "trailer": "ySrHKwHnQQk",
     "links": [
       [
@@ -219,31 +209,6 @@
         "https://alexwwwu.itch.io/tracezero"
       ]
     ],
-    "sections": [
-      [
-        "设计问题",
-        "Design question",
-        "让二进制成为规则，而不只是外观。",
-        "Make binary values part of play.",
-        "玩家的形态决定能推动哪类方块；两个 1 方块可以合并为一个 0 方块。每次推动都同时改变空间和后续可用的交互。解谜因此不只考虑眼前的通路，还需要保留下一次推动所需的位置。",
-        "The player’s form determines which boxes can be pushed; two 1 boxes merge into a single 0. Each push changes both the layout and the interactions available later. A solution must preserve the positions needed for future moves, not merely clear the immediate route."
-      ],
-      [
-        "我的工作",
-        "My contribution",
-        "用新能力，重新理解熟悉的空间。",
-        "Revisit a familiar space with a new ability.",
-        "三人团队中，我负责 0/1 交互规则、关卡与难度曲线，以及叙事。Gene 负责程序，Hanzi 负责视觉与美术。七关世界中，第三关与第五关共用地图；玩家在第四关获得新能力后返回，让同一空间呈现不同的解法。",
-        "In our three-person team, I designed the binary interactions, levels, difficulty curve, and narrative. Gene programmed the game; Hanzi created its visuals and art. Levels 3 and 5 share a map, revisited after gaining a new ability in Level 4 so familiar space offers new solutions."
-      ],
-      [
-        "测试与迭代",
-        "Playtesting & iteration",
-        "先让玩家读懂空间，再让规则提出挑战。",
-        "Make the space readable before challenging the player.",
-        "测试发现地图边界与路线不够清晰。团队调整视觉线索以加强空间可读性，并把教程提示改为红色，使其从以白色和青色为主的环境中脱颖而出。文件叙事则把玩家的前进与调查逐步联系起来。",
-        "Playtests revealed unclear boundaries and difficult-to-read routes. We adjusted visual cues and changed tutorial prompts to red to stand out from the white and cyan environment. The file trail connects progress through the puzzle world with the unfolding investigation."
-      ]
-    ]
+    "sections": []
   }
 ]

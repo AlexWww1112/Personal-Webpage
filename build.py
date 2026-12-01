@@ -57,18 +57,9 @@ dict(id='tracezero', name='TraceZERO', kind='digital', year='2025', engine='Unit
      type=['推箱子解谜','Box-pushing puzzle'], role=['游戏 / 关卡 / 叙事设计','Game / Level / Narrative design'],
      short=['在 0 和 1 之间，寻找被抹去的真相。','Find an erased truth between zero and one.'],
      intro=['在电脑内部移动、推动二进制方块，沿文件留下的线索追查 Project ZERO。用少量状态规则，构建空间推理与叙事探索。','Push binary boxes through a computer’s circuit-like spaces and follow a trail of files into Project ZERO. A small set of state-changing rules connects spatial reasoning with narrative discovery.'],
-     cover='trace-0.webp', images=[('trace-6.webp','关卡设计布局：路线规划需要同时保留后续推箱子的站位。','A level layout that preserves the positions needed for later pushes.'),('trace-1.webp','TraceZERO 项目海报。','TraceZERO project poster.')],
+     cover='trace-0.webp', images=[], design_template='templates/tracezero-design.html',
      trailer='ySrHKwHnQQk', links=[('试玩游戏','Play the game','https://alexwwwu.itch.io/tracezero')],
-     sections=[
-       ('设计问题','Design question','让二进制成为规则，而不只是外观。','Make binary values part of play.',
-        '玩家的形态决定能推动哪类方块；两个 1 方块可以合并为一个 0 方块。每次推动都同时改变空间和后续可用的交互。解谜因此不只考虑眼前的通路，还需要保留下一次推动所需的位置。',
-        'The player’s form determines which boxes can be pushed; two 1 boxes merge into a single 0. Each push changes both the layout and the interactions available later. A solution must preserve the positions needed for future moves, not merely clear the immediate route.'),
-       ('我的工作','My contribution','用新能力，重新理解熟悉的空间。','Revisit a familiar space with a new ability.',
-        '三人团队中，我负责 0/1 交互规则、关卡与难度曲线，以及叙事。Gene 负责程序，Hanzi 负责视觉与美术。七关世界中，第三关与第五关共用地图；玩家在第四关获得新能力后返回，让同一空间呈现不同的解法。',
-        'In our three-person team, I designed the binary interactions, levels, difficulty curve, and narrative. Gene programmed the game; Hanzi created its visuals and art. Levels 3 and 5 share a map, revisited after gaining a new ability in Level 4 so familiar space offers new solutions.'),
-       ('测试与迭代','Playtesting & iteration','先让玩家读懂空间，再让规则提出挑战。','Make the space readable before challenging the player.',
-        '测试发现地图边界与路线不够清晰。团队调整视觉线索以加强空间可读性，并把教程提示改为红色，使其从以白色和青色为主的环境中脱颖而出。文件叙事则把玩家的前进与调查逐步联系起来。',
-        'Playtests revealed unclear boundaries and difficult-to-read routes. We adjusted visual cues and changed tutorial prompts to red to stand out from the white and cyan environment. The file trail connects progress through the puzzle world with the unfolding investigation.')]),
+     sections=[]),
 ]
 
 EMAIL_ZH = '1020050806@qq.com'
@@ -118,6 +109,8 @@ for i,p in enumerate(projects):
             src,zhcap,encap=p['images'][j]
             image=f'<figure><img src="assets/{src}" alt="{escape(encap)}" loading="lazy"><figcaption>{t(zhcap,encap)}</figcaption></figure>'
         sections+=f'<section class="case-section"><div class="eyebrow accent">{t(zhlabel,enlabel)}</div><div><h2>{t(zhtitle,entitle)}</h2>{t(zhbody,enbody,tag="p",cls="case-copy")}{image}</div></section>'
+    if p.get('design_template'):
+        sections=(D/p['design_template']).read_text(encoding='utf-8')
     prevp=projects[(i-1)%len(projects)]
     nextp=projects[(i+1)%len(projects)]
     body=f'''<main id="main" class="case"><section class="case-hero">{backdrop}<div class="wrap case-hero-content"><a class="back" href="index.html#games">{t('全部作品','All projects')}</a><div class="case-intro"><div class="eyebrow accent">{t(*p['type'])}</div><h1>{p['name']}</h1>{t(*p['intro'],tag='p',cls='case-summary')}<div class="case-meta"><div><span>{t('我的职责','MY ROLE')}</span>{t(*p['role'],tag='p')}</div><div><span>{t('开发环境','ENVIRONMENT')}</span><p>{p['engine']}</p></div><div><span>{t('时间','YEAR')}</span><p>{p['year']}</p></div></div>{project_links}</div></div></section><div class="wrap case-content">{lead}<div class="case-sections">{sections}</div><nav class="project-navigation" aria-label="Project navigation"><a class="project-nav-link previous-project" href="{prevp['id']}.html" rel="prev"><span class="project-nav-label">PREVIOUS PROJECT</span></a><a class="project-nav-link next-project" href="{nextp['id']}.html" rel="next"><span class="project-nav-label">NEXT PROJECT</span></a></nav></div></main>'''
