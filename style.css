@@ -44,7 +44,7 @@
 .case-hero .case-summary,.case-hero .back,.case-hero .case-meta>div>span{color:#d1d4cf}
 .case-hero .case-meta{border-color:#ffffff38}
 .case-content{padding-top:48px}
-.case-trailer{width:100%;aspect-ratio:16/9;min-height:200px;background:#090d10;overflow:hidden}
+.case-trailer{width:88%;max-width:1040px;margin-inline:auto;aspect-ratio:16/9;min-height:200px;background:#090d10;overflow:hidden}
 .case-trailer iframe{display:block;width:100%;height:100%;border:0}
 .case-content>.case-sections:first-child{margin-top:0}
 @media(max-width:680px){.case-hero-content{padding-top:26px}.case-hero .case-intro{padding:38px 0 42px}.case-content{padding-top:30px}.case-hero:before{background:linear-gradient(90deg,rgba(8,12,15,.92),rgba(8,12,15,.82)),linear-gradient(0deg,var(--bg),transparent 65%)}}
