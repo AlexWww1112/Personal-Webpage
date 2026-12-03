@@ -223,3 +223,29 @@
 @media(max-width:1000px){.market-section{padding:36px 26px 35px 42px}.market-resource-grid{gap:16px}.market-resource-grid article{padding:20px 12px}.market-endgame ol{gap:18px}.market-dice-example{flex-wrap:wrap}.market-dice-example>div{flex-basis:100%;padding-left:0;margin-top:5px}}
 @media(max-width:680px){.market-section{padding:28px 16px 30px 26px;margin-bottom:20px}.market-section:before{width:8px;background-size:12px 12px}.market-section:after{left:8px;width:4px}.market-kicker{font-size:.6875rem;letter-spacing:.08em}.market-section>h2{font-size:2.05rem}.market-lead{font-size:1.0625rem}.market-copy{font-size:1rem}.market-credit{padding:18px 16px}.market-facts{gap:9px}.market-facts span{font-size:.75rem;padding:5px 11px}.market-demo{padding:20px 13px}.market-demo-side{gap:10px;padding:10px}.market-demo-side small{flex-basis:100%;text-align:center}.market-demo-controls{gap:8px}.market-demo-controls button{font-size:.8125rem;padding:9px 10px}.market-demo-output{font-size:.875rem}.market-resource-grid{grid-template-columns:1fr;gap:20px}.market-resource-grid article{padding:23px 18px}.market-resource-grid p{max-width:220px;margin-inline:auto}.market-choice-grid,.market-pacing{grid-template-columns:1fr;gap:24px}.market-endgame{padding:21px 18px}.market-endgame ol{grid-template-columns:1fr;gap:20px}.market-endgame li{display:flex;gap:15px}.market-endgame li span{flex:0 0 24px;margin-bottom:0}.market-version summary{font-size:1.3rem;gap:12px}.market-version-body{padding-left:0}.market-version-body p{font-size:.9375rem}.market-table{font-size:.8125rem}.market-table th,.market-table td{padding:12px 5px;overflow-wrap:anywhere}.market-table thead th{font-size:.6875rem}.market-table th:first-child{width:25%}.market-pacing article{padding:20px}.market-dice-example{padding:20px 17px}.market-demo-note{font-size:.75rem}}
 @media(max-width:680px){.market-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.market-table,.market-table tbody,.market-table tbody tr{display:block;width:100%}.market-table tbody tr{padding:16px 0;border-bottom:1px solid var(--line)}.market-table tbody th,.market-table tbody td{display:block;width:100%!important;padding:6px 0;border:0;font-size:.9375rem;overflow-wrap:normal}.market-table tbody th{color:inherit;font-size:1.0625rem}.market-table td:before{content:attr(data-label);display:block;color:var(--accent);font-size:.6875rem;letter-spacing:.05em;margin-bottom:5px}.market-table td{margin-top:8px}}
+
+/* Shadow Anchor: original core rules and game flow. */
+.shadow-core-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.shadow-rule{border:1px solid #b8aa6877;padding:22px 24px;background:#070c12cc}
+.shadow-rule h3{display:inline-block;color:#f4df86;font-size:1.125rem;margin:0 0 14px}
+.shadow-rule p{color:var(--muted);font-size:1rem;line-height:1.75;margin:0}
+.shadow-rule-marker{grid-column:1/-1;border-color:#d56939aa}
+.shadow-rule-marker h3{color:#ff8853}
+.shadow-flow-title{font-size:1.7rem;margin:44px 0 22px}
+.shadow-game-flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.shadow-flow-step{grid-column:span 2;border:1px solid var(--shadow-cyan);background:#070c12e6;padding:18px;min-width:0}
+.shadow-flow-step:nth-child(even){border-color:var(--shadow-yellow)}
+.shadow-flow-step-5{grid-column:span 4}
+.shadow-flow-step-heading{display:flex;align-items:flex-start;gap:14px}
+.shadow-flow-step-heading>span{flex:none;padding:3px 5px;background:var(--shadow-cyan);color:#061119;font:700 1.35rem/1.1 'Courier New',monospace}
+.shadow-flow-step:nth-child(even) .shadow-flow-step-heading>span{background:var(--shadow-yellow)}
+.shadow-flow-step-heading p{margin:0;color:#edf2f5;font-size:.9375rem;line-height:1.7}
+.shadow-gameplay .shadow-game-flow figure{margin:24px 0 0}
+.shadow-gameplay .shadow-game-flow figure img{display:block;width:100%;max-width:320px;margin-inline:auto;border:0}
+.shadow-gameplay .shadow-game-flow figcaption{text-align:center;color:var(--muted);font-size:1rem;margin-top:14px}
+.shadow-flow-step-4{display:flex;align-items:center}
+.shadow-flow-status{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:26px}
+.shadow-flow-status img{width:100%;height:auto;display:block}
+.shadow-flow-note{color:var(--muted);font-size:.875rem;line-height:1.7;margin:20px 0 0}
+@media(max-width:1000px){.shadow-game-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.shadow-flow-step{grid-column:auto}.shadow-flow-step-5{grid-column:1/-1}}
+@media(max-width:680px){.shadow-core-rules,.shadow-game-flow{grid-template-columns:1fr;gap:18px}.shadow-rule{padding:20px}.shadow-rule-marker,.shadow-flow-step-5{grid-column:auto}.shadow-flow-title{font-size:1.5rem;margin-top:34px}.shadow-flow-step{padding:18px}.shadow-flow-status{gap:12px}.shadow-flow-step-4{min-height:190px}}
