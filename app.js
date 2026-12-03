@@ -50,8 +50,10 @@
         demo.querySelector(`[data-market-status="${value}"]`).textContent = eligible ? 'Eligible to buy' : 'Cannot buy';
       });
       output.textContent = faceUp
-        ? `Facing Side ${side}: ${side}1 and ${side}2 may buy; each player keeps their own rewards.`
-        : `Face down: neither side can buy. The card still faces Side ${side}.`;
+        ? 'A face-up card faces your side when its text and artwork are upright as seen from your seat.'
+        : 'A face-down card or a card facing the opposite side cannot be purchased.';
+      output.dataset.sourceKey = faceUp ? 'market.orientation' : 'market.purchase';
+      output.dataset.sourcePage = faceUp ? '6' : '7';
     };
     demo.addEventListener('click', event => {
       const button = event.target.closest('[data-market-action]');

@@ -1,9 +1,337 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>Shadow Anchor · Qicheng Wu</title><link rel="icon" type="image/png" href="assets/site-icon.png?v=70cbc2702299"><link rel="stylesheet" href="style.css?v=a256cb515297"><script src="app.js?v=9a33494274d1" defer></script></head><body id="top"><a class="skip" href="#main"><span class="">Skip to content</span></a><div class="site-header"><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="index.html#about"><span class="">About</span></a><div class="games-nav"><button class="games-toggle" type="button" aria-expanded="false" aria-controls="games-dropdown"><span class="">Games</span><svg class="menu-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="games-dropdown" id="games-dropdown" hidden><a class="all-games" href="index.html#games"><span class="">All games</span></a><a href="shadow-anchor.html">Shadow Anchor</a><a href="jelly-battle.html">Totally Serious Jelly Battle</a><a href="black-market.html">Black Market</a><a href="tracezero.html">TraceZERO</a></div></div><a class="email-icon" href="mailto:qw2444@nyu.edu" aria-label="Email qw2444@nyu.edu" title="qw2444@nyu.edu"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg></a></nav></header></div><main id="main" class="case"><section class="case-hero"><img src="assets/shadow-14.webp" alt="" class="case-backdrop" aria-hidden="true"><div class="wrap case-hero-content"><a class="back" href="index.html#games"><span class="">All projects</span></a><div class="case-intro"><div class="eyebrow accent"><span class="">Turn-based strategy</span></div><h1>Shadow Anchor</h1><p class="case-summary">Study patrols, place a marker, and teleport after three enemy turns. A stealth puzzle game built around delayed teleportation, across twelve handcrafted levels.</p><div class="case-meta"><div><span><span class="">MY ROLE</span></span><p class="">Game design / Development</p></div><div><span><span class="">ENVIRONMENT</span></span><p>Unity</p></div><div><span><span class="">YEAR</span></span><p>2026</p></div></div><div class="case-links"><a class="button" href="https://alexwwwu.itch.io/shadow-anchor" target="_blank" rel="noopener noreferrer"><span class="">Play the game</span></a></div></div></div></section><div class="wrap case-content"><div class="case-trailer"><iframe src="https://www.youtube.com/embed/bEHjHlO8ooE?rel=0&amp;playsinline=1" title="Shadow Anchor trailer" width="1280" height="720" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="case-sections"><div class="shadow-design" id="design">
-<section class="shadow-section" aria-labelledby="shadow-intent-title"><div class="shadow-section-heading"><span class="shadow-index">01</span><span class="shadow-kicker">DESIGN INTENT /</span></div><h2 id="shadow-intent-title">Predict a position without scripting every move.</h2><p class="shadow-lead">I wanted a turn-based stealth game to create tension through observation and planning. Inspired by <em>Hitman GO</em> and <em>Invisible, Inc.</em>, Shadow Anchor uses handcrafted encounters to introduce rules gradually and make future positions worth thinking about.</p><div class="shadow-comparison"><article><span class="shadow-tag">EARLY CONCEPT</span><h3>Queue several turns.</h3><p>The player had five base action points and gained one additional point for each turn planned ahead. Longer queues meant tracking more actions, enemy positions, and movement from bonus points. An early change could disrupt the rest of the plan.</p></article><article><span class="shadow-tag">FINAL DIRECTION</span><h3>Commit to one destination.</h3><p>A reusable marker sets a future arrival point. It activates after three enemy turns while normal movement remains available. Players can cross an obstacle, avoid backtracking, or prepare a kill while handling the current encounter.</p></article></div><p class="shadow-callout">The commitment stays specific: choose where to arrive, then use the waiting turns well.</p></section>
-<section class="shadow-section" aria-labelledby="shadow-rules-title"><div class="shadow-section-heading"><span class="shadow-index">02</span><span class="shadow-kicker">CORE GAMEPLAY /</span></div><h2 id="shadow-rules-title">Three enemy turns of commitment.</h2><div class="shadow-stats"><div><strong>5</strong><span>action points per turn, normally for the player and mobile enemies</span></div><div><strong>5</strong><span>cells of marker range, counting horizontal and vertical distance together</span></div><div><strong>3</strong><span>enemy turns before automatic teleportation; throwing the marker is free</span></div></div><p class="shadow-copy">Eliminate every enemy to finish a level. Movement uses an orthogonal grid and costs one action point per cell. Entering an enemy’s cell during the player turn kills it; after detection, a direct approach from the front cannot do so.</p><ol class="shadow-turn-flow" aria-label="Turn resolution order"><li><span>01 / PLAYER</span><h3>Move and prepare.</h3><p>Spend action points, eliminate enemies, and optionally throw the marker.</p></li><li><span>02 / PLATFORMS</span><h3>Resolve transport.</h3><p>End the player turn and update platform movement.</p></li><li><span>03 / ENEMIES</span><h3>Read the response.</h3><p>Resolve enemy movement, detection, and attacks.</p></li><li><span>04 / MARKER</span><h3>Update the countdown.</h3><p>At zero, teleport before the next player turn. An enemy at the destination is killed, and the marker becomes available again.</p></li></ol><p class="shadow-callout">Enemy contact during the enemy turn, gunfire, and active traps can kill the player. One shield absorbs one lethal event.</p></section>
-<section class="shadow-section" aria-labelledby="shadow-systems-title"><div class="shadow-section-heading"><span class="shadow-index">03</span><span class="shadow-kicker">THREATS &amp; SYSTEMS /</span></div><h2 id="shadow-systems-title">Read the threat, then change the encounter.</h2><p class="shadow-copy">Mobile guards follow fixed patrols and use a forward-facing 90° field of view, blocked by walls and other enemies. Detection leads to pursuit. After losing sight, they investigate the last known position, search nearby, and return to the nearest reachable patrol point if they do not find the player.</p><div class="shadow-enemies"><article><div class="shadow-enemy-label"><span>01 / NORMAL GUARD</span></div><img src="assets/shadow-design-guard.webp" alt="Normal guard model" loading="lazy"><p>Patrols, pursues, and attacks through contact.</p></article><article><div class="shadow-enemy-label"><span>02 / SNIPER</span></div><img src="assets/shadow-design-pistol.webp" alt="Stationary sniper model" loading="lazy"><p>Stays stationary and threatens a straight firing line.</p></article><article><div class="shadow-enemy-label"><span>03 / ARMED GUARD</span></div><img src="assets/shadow-design-sniper.webp" alt="Armed guard model" loading="lazy"><p>Becomes alerted on first detection and can shoot on later sightings.</p></article></div><details class="shadow-fold"><summary>Environmental interactions<span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-table-wrap"><table class="shadow-table"><thead><tr><th scope="col">Element</th><th scope="col">Effect on the plan</th></tr></thead><tbody><tr><th scope="row">Walls &amp; gaps</th><td>Restrict movement and shape routes. Walls also block vision.</td></tr><tr><th scope="row">Moving platforms</th><td>Transport actors and teleport markers. Player platforms move only while carrying the player and do not carry enemies.</td></tr><tr><th scope="row">Pressure plates</th><td>Actors press them to toggle automatic platforms, traps, and cameras.</td></tr><tr><th scope="row">Electric traps</th><td>Can harm either side and become inactive after discharging.</td></tr><tr><th scope="row">Cameras</th><td>Detect the player and alert nearby mobile enemies.</td></tr><tr><th scope="row">Shields</th><td>Absorb one lethal event. Charges do not stack.</td></tr></tbody></table></div></details></section>
-<section class="shadow-section" aria-labelledby="shadow-levels-title"><div class="shadow-section-heading"><span class="shadow-index">04</span><span class="shadow-kicker">LEVEL DESIGN /</span></div><h2 id="shadow-levels-title">Introduce. Practice. Combine.</h2><p class="shadow-lead">Twelve handcrafted levels follow four learning cycles. Each new mechanic starts in a simpler situation, then combines with earlier rules. Difficulty grows through patrol coverage, route complexity, timing, and the number of systems the player must consider together.</p><div class="shadow-stage-path" aria-label="Four-stage level progression"><div><span>01–03</span><strong>Core stealth</strong></div><div><span>04–06</span><strong>Shields</strong></div><div><span>07–09</span><strong>Platforms</strong></div><div><span>10–12</span><strong>Mechanisms</strong></div></div><div class="shadow-level-group"><div class="shadow-group-heading"><span>01–03</span><div><h3>Core stealth</h3><p>Facing, kill order, and overlapping a countdown.</p></div></div><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 01</span><span>Read facing, then cross the wall</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>The opening level introduces grid movement, action points, kills, and the marker.</p><p><strong>Design target.</strong> The enemy below the wall can only be reached by teleporting, making the core mechanic necessary to finish.</p><figure><a href="assets/shadow-design-level-01.webp" target="_blank" rel="noopener" aria-label="View Level 1 layout at full size"><img src="assets/shadow-design-level-01.webp" alt="Shadow Anchor Level 1 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 01. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 02</span><span>Choose an efficient kill order</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>A nearby enemy may be easy to reach but leave the player far from the remaining targets.</p><p><strong>Design target.</strong> The layout makes backtracking visible. One enemy was removed after the first playtest to reduce pressure while retaining the route-planning problem.</p><figure><a href="assets/shadow-design-level-02.webp" target="_blank" rel="noopener" aria-label="View Level 2 layout at full size"><img src="assets/shadow-design-level-02.webp" alt="Shadow Anchor Level 2 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 02. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level" open><summary><span class="shadow-level-number">LEVEL 03</span><span>Overlap the countdown with useful actions</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>This level combines the basic rules in a longer sequence of encounters.</p><p><strong>Design target.</strong> Place a marker before attacking one guard to prepare an arrival near another. Movement and kills advance the plan during the same turns as the countdown.</p><figure><a href="assets/shadow-design-level-03.webp" target="_blank" rel="noopener" aria-label="View Level 3 layout at full size"><img src="assets/shadow-design-level-03.webp" alt="Shadow Anchor Level 3 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 03. Select the layout to view it at full size.</figcaption></figure></div></details></div><div class="shadow-level-group"><div class="shadow-group-heading"><span>04–06</span><div><h3>Shields &amp; enemy types</h3><p>Use protection to learn and route through new threats.</p></div></div><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 04</span><span>Introduce protection and a new firing threat</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>Shields and snipers appear together in a simpler encounter.</p><p><strong>Design target.</strong> Players learn how a stationary firing line works and how one shield charge can create room to maneuver.</p><figure><a href="assets/shadow-design-level-04.webp" target="_blank" rel="noopener" aria-label="View Level 4 layout at full size"><img src="assets/shadow-design-level-04.webp" alt="Shadow Anchor Level 4 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 04. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 05</span><span>Save protection for a valuable crossing</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>A compact layout makes the timing of shield use important.</p><p><strong>Design target.</strong> Spending protection at the first threat may remove a more valuable shortcut later. A stronger route collects a shield on the way to a target and saves it for the costly crossing.</p><figure><a href="assets/shadow-design-level-05.webp" target="_blank" rel="noopener" aria-label="View Level 5 layout at full size"><img src="assets/shadow-design-level-05.webp" alt="Shadow Anchor Level 5 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 05. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 06</span><span>Learn a mobile enemy that can shoot</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>The armed guard adds a moving threat with a ranged attack.</p><p><strong>Design target.</strong> More shields than in the preceding levels give players space to learn how to handle the new enemy without failing too easily.</p><figure><a href="assets/shadow-design-level-06.webp" target="_blank" rel="noopener" aria-label="View Level 6 layout at full size"><img src="assets/shadow-design-level-06.webp" alt="Shadow Anchor Level 6 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 06. Select the layout to view it at full size.</figcaption></figure></div></details></div><div class="shadow-level-group"><div class="shadow-group-heading"><span>07–09</span><div><h3>Platform timing</h3><p>Coordinate transport, arrival, and a safe next action.</p></div></div><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 07</span><span>Coordinate platforms and teleportation</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>Moving platforms connect separated areas of the map.</p><p><strong>Design target.</strong> Players learn when to board and how to combine platform travel with the delayed marker to reduce the turns needed to finish.</p><figure><a href="assets/shadow-design-level-07.webp" target="_blank" rel="noopener" aria-label="View Level 7 layout at full size"><img src="assets/shadow-design-level-07.webp" alt="Shadow Anchor Level 7 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 07. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 08</span><span>Plan for the next safe action</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>Snipers remain dangerous while the player is riding a platform.</p><p><strong>Design target.</strong> Compare the intended destination with changing platform positions. Arrival must leave a safe next move as well as reach a new area.</p><figure><a href="assets/shadow-design-level-08.webp" target="_blank" rel="noopener" aria-label="View Level 8 layout at full size"><img src="assets/shadow-design-level-08.webp" alt="Shadow Anchor Level 8 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 08. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 09</span><span>Combine transport with mixed threats</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>A larger encounter closes the platform section.</p><p><strong>Design target.</strong> Plan both the crossing and the situation on arrival: patrol positions, firing lines, and a route through the encounter.</p><figure><a href="assets/shadow-design-level-09.webp" target="_blank" rel="noopener" aria-label="View Level 9 layout at full size"><img src="assets/shadow-design-level-09.webp" alt="Shadow Anchor Level 9 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 09. Select the layout to view it at full size.</figcaption></figure></div></details></div><div class="shadow-level-group"><div class="shadow-group-heading"><span>10–12</span><div><h3>Mechanism combinations</h3><p>Read how switches change the wider encounter.</p></div></div><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 10</span><span>Make cause and effect easy to inspect</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>Pressure plates, electric traps, and cameras enter in a smaller encounter.</p><p><strong>Design target.</strong> Players learn how entering a plate changes other systems before applying those interactions under greater pressure.</p><figure><a href="assets/shadow-design-level-10.webp" target="_blank" rel="noopener" aria-label="View Level 10 layout at full size"><img src="assets/shadow-design-level-10.webp" alt="Shadow Anchor Level 10 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 10. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 11</span><span>Use switching to control movement</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>Pressure plates, cameras, and traps combine with moving platforms.</p><p><strong>Design target.</strong> The key relationship is that plates also control automatic platforms. Recognizing it opens more efficient routes.</p><figure><a href="assets/shadow-design-level-11.webp" target="_blank" rel="noopener" aria-label="View Level 11 layout at full size"><img src="assets/shadow-design-level-11.webp" alt="Shadow Anchor Level 11 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 11. Select the layout to view it at full size.</figcaption></figure></div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 12</span><span>Coordinate systems while preserving a safe route</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body"><p>The revised finale combines switching, platforms, shields, and multiple enemy threats.</p><p><strong>Design target.</strong> Players must consider how a plate changes the wider map. Removing some walls makes the encounter more flexible and reduces the chance of getting stuck.</p><figure><a href="assets/shadow-design-level-12.webp" target="_blank" rel="noopener" aria-label="View Level 12 layout at full size"><img src="assets/shadow-design-level-12.webp" alt="Shadow Anchor Level 12 layout showing routes, enemies, and level objects" loading="lazy"></a><figcaption>Level 12. Select the layout to view it at full size.</figcaption></figure></div></details></div><details class="shadow-fold"><summary>Turn targets &amp; replay incentives<span class="shadow-expand" aria-hidden="true"></span></summary><p class="shadow-copy">Star ratings reward more efficient routes. Targets combine optimized solutions with observed playtest performance; longer and harder levels leave more room for small mistakes. A marker placed on an automatic platform can travel before activation, creating an optional long-distance shortcut.</p><div class="shadow-table-wrap"><table class="shadow-table shadow-ratings"><caption>Completion targets in turns</caption><thead><tr><th scope="col">Level</th><th scope="col">3 stars</th><th scope="col">2 stars</th><th scope="col">1 star</th></tr></thead><tbody><tr><th scope="row">01</th><td>≤3</td><td>4–5</td><td>6+</td></tr><tr><th scope="row">02</th><td>≤10</td><td>11–13</td><td>14+</td></tr><tr><th scope="row">03</th><td>≤11</td><td>12–14</td><td>15+</td></tr><tr><th scope="row">04</th><td>≤5</td><td>6–7</td><td>8+</td></tr><tr><th scope="row">05</th><td>≤11</td><td>12–15</td><td>16+</td></tr><tr><th scope="row">06</th><td>≤13</td><td>14–17</td><td>18+</td></tr><tr><th scope="row">07</th><td>≤9</td><td>10–12</td><td>13+</td></tr><tr><th scope="row">08</th><td>≤18</td><td>19–21</td><td>22+</td></tr><tr><th scope="row">09</th><td>≤16</td><td>17–20</td><td>21+</td></tr><tr><th scope="row">10</th><td>≤4</td><td>5–6</td><td>7+</td></tr><tr><th scope="row">11</th><td>≤10</td><td>11–13</td><td>14+</td></tr><tr><th scope="row">12</th><td>≤27</td><td>28–33</td><td>34+</td></tr></tbody></table></div></details></section>
-<section class="shadow-section" aria-labelledby="shadow-playtest-title"><div class="shadow-section-heading"><span class="shadow-index">05</span><span class="shadow-kicker">TUTORIAL &amp; PLAYTESTING /</span></div><h2 id="shadow-playtest-title">Change the cost of a failed plan.</h2><p class="shadow-copy">I ran two rounds of playtesting, observing without talking to players during play and collecting feedback afterward. The changes focused on understanding the rules, smoothing the early difficulty curve, and reducing the repetition caused by late failure.</p><div class="shadow-tutorial"><div><h3>Explain the rule at the moment it matters.</h3><p>The first test used a control sheet because the tutorial was unfinished. Players tended to ask for help instead of consulting it. Before the second round, I added in-level prompts that pause the game and highlight the relevant character or object.</p><p>The opening level introduces movement, action points, kills, and teleportation. Later prompts introduce shields, enemies, platforms, and mechanisms as they appear.</p></div><figure><img src="assets/shadow-design-tutorial.webp" alt="In-level tutorial pausing the encounter to explain a sniper firing line" loading="lazy"><figcaption>Short explanations are attached to the current encounter.</figcaption></figure></div><div class="shadow-test-notes"><article><span>EARLY DIFFICULTY</span><h3>Remove pressure, keep the decision.</h3><p>Level 2 took much longer than expected in the first test. Removing one enemy retained the kill-order problem while easing the transition into sequence planning. It received more positive feedback in the second test.</p></article><article><span>LATE FAILURE</span><h3>Replace the oversized finale.</h3><p>Almost all players gave up on the original Level 12 after one or two attempts. Its size made a small mistake and full restart frustrating. I moved an adjusted version of the original Level 11 into the final slot, removed some walls, and built a new Level 11.</p></article></div><div class="shadow-final-comparison"><figure><img src="assets/shadow-design-original-final.webp" alt="Original large Level 12, with several separated encounter areas" loading="lazy"><figcaption>Original Level 12: a long encounter made restarting costly.</figcaption></figure><figure><img src="assets/shadow-design-level-12.webp" alt="Revised final level combining mechanisms in a more flexible encounter" loading="lazy"><figcaption>Revised finale: coordinated systems with more flexible routes.</figcaption></figure></div><details class="shadow-fold"><summary>Controls &amp; interaction feedback<span class="shadow-expand" aria-hidden="true"></span></summary><p class="shadow-copy">Reachable cells and the hovered target are highlighted. Marker aiming distinguishes valid and invalid destinations.</p><div class="shadow-table-wrap"><table class="shadow-table"><thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead><tbody><tr><th scope="row">Left click</th><td>Move to a highlighted reachable cell</td></tr><tr><th scope="row">Space</th><td>End the player turn</td></tr><tr><th scope="row">R</th><td>Undo movement within the current player turn</td></tr><tr><th scope="row">F</th><td>Aim the teleport marker</td></tr><tr><th scope="row">Left click / Space while aiming</th><td>Throw the marker</td></tr><tr><th scope="row">C</th><td>Cancel aiming</td></tr><tr><th scope="row">WASD</th><td>Pan the camera</td></tr><tr><th scope="row">Q / E</th><td>Rotate the camera</td></tr><tr><th scope="row">Mouse wheel</th><td>Zoom</td></tr></tbody></table></div></details></section>
-<section class="shadow-section" aria-labelledby="shadow-tools-title"><div class="shadow-section-heading"><span class="shadow-index">06</span><span class="shadow-kicker">TOOLS &amp; ITERATION /</span></div><h2 id="shadow-tools-title">Build layouts around fast iteration.</h2><p class="shadow-copy">I built the game in Unity with a custom grid-based level editor. Scene-view brushes place terrain, enemies, patrol routes, platforms, and mechanisms. Inspector settings adjust enemy facing, vision, and object behavior; previews and level generation support quick revisions to layouts and difficulty.</p><figure><a href="assets/shadow-22.webp" target="_blank" rel="noopener" aria-label="View the custom level editor at full size"><img src="assets/shadow-22.webp" alt="Unity custom grid editor with scene brushes, patrol settings, platforms, and mechanism controls" loading="lazy"></a><figcaption>The editor keeps placement, behavior settings, and encounter previews in the same workflow.</figcaption></figure><div class="shadow-credit-links"><span>Asset credits</span><a href="https://kuu-inc.itch.io/future-outpost" target="_blank" rel="noopener">Future Outpost</a><a href="https://pixabay.com/music/ambient-void-protocol-dark-suspense-sci-fi-465799/" target="_blank" rel="noopener">Music source</a></div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121315"><meta name="description" content="Qicheng Wu — Game design portfolio. Shadow Anchor, Black Market, TraceZERO, and experiments in systems, levels, and player choice."><title>Shadow Anchor · Qicheng Wu</title><link rel="icon" type="image/png" href="assets/site-icon.png?v=70cbc2702299"><link rel="stylesheet" href="style.css?v=a256cb515297"><script src="app.js?v=0071d7f83f33" defer></script></head><body id="top"><a class="skip" href="#main"><span class="">Skip to content</span></a><div class="site-header"><header class="header wrap"><a class="brand" href="index.html">Qicheng Wu</a><nav aria-label="Main navigation"><a href="index.html#about"><span class="">About</span></a><div class="games-nav"><button class="games-toggle" type="button" aria-expanded="false" aria-controls="games-dropdown"><span class="">Games</span><svg class="menu-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="games-dropdown" id="games-dropdown" hidden><a class="all-games" href="index.html#games"><span class="">All games</span></a><a href="shadow-anchor.html">Shadow Anchor</a><a href="jelly-battle.html">Totally Serious Jelly Battle</a><a href="black-market.html">Black Market</a><a href="tracezero.html">TraceZERO</a></div></div><a class="email-icon" href="mailto:qw2444@nyu.edu" aria-label="Email qw2444@nyu.edu" title="qw2444@nyu.edu"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg></a></nav></header></div><main id="main" class="case"><section class="case-hero"><img src="assets/shadow-14.webp" alt="" class="case-backdrop" aria-hidden="true"><div class="wrap case-hero-content"><a class="back" href="index.html#games"><span class="">All projects</span></a><div class="case-intro"><div class="eyebrow accent"><span class="">Turn-based strategy</span></div><h1>Shadow Anchor</h1><p class="case-summary">Shadow Anchor is a turn-based stealth assassination game inspired by Hitman GO and Invisible Inc. Players observe patrols, plan their movements, and use delayed teleportation to eliminate enemies.</p><div class="case-meta"><div><span><span class="">MY ROLE</span></span><p class="">Game design / Development</p></div><div><span><span class="">ENVIRONMENT</span></span><p>Unity</p></div><div><span><span class="">YEAR</span></span><p>2026</p></div></div><div class="case-links"><a class="button" href="https://alexwwwu.itch.io/shadow-anchor" target="_blank" rel="noopener noreferrer"><span class="">Play the game</span></a></div></div></div></section><div class="wrap case-content"><div class="case-trailer"><iframe src="https://www.youtube.com/embed/bEHjHlO8ooE?rel=0&amp;playsinline=1" title="Shadow Anchor trailer" width="1280" height="720" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="case-sections"><div class="shadow-design" id="design">
+<section class="shadow-section" aria-labelledby="shadow-intent-title"><div class="shadow-section-heading">
+<span class="shadow-index">01</span><span class="shadow-kicker">Creative Background and Motivation /</span>
 </div>
+<h2 id="shadow-intent-title">Creative Background and Motivation</h2>
+<p class="shadow-lead" data-source-key="shadow.motivation" data-source-page="3">The reason I make Shadow Anchor is that I wanted to explore how a turn-based stealth game could create tension through observation and planning rather than fast reactions. Inspired by Hitman GO and Invisible, Inc., I was interested in how simple movement rules and carefully arranged encounters could lead to meaningful tactical decisions. Delayed teleportation became a way to develop this idea: players must choose a future destination while responding to what happens during the countdown. While Invisible, Inc. uses procedurally generated environments, I chose to create handcrafted levels so I could shape specific encounters and gradually introduce mechanics. Beyond exploring this mechanic, the project gave me an opportunity to develop my skills in system and level design, while learning how visuals, sound, and feedback help players understand and enjoy the rules.</p>
+<div class="shadow-comparison">
+<article><p data-source-key="shadow.old1" data-source-page="5">The first version of Shadow Anchor allowed players to plan actions several turns in advance. The player had five base action points, with one additional point for each turn planned ahead. I wanted players to study enemy patrols and gain an advantage by predicting what would happen next.</p>
+<p data-source-key="shadow.old2" data-source-page="5">The difficulty was that this reward also made the game harder to read. Planning further ahead meant keeping track of a longer movement sequence, several enemy positions, and the extra distance made possible by bonus action points. A change early in the sequence could affect everything that followed. The system asked players to commit to many details at once, even though the part I wanted to emphasize was predicting a useful future position.</p>
+<span class="shadow-tag">Original Concept</span><h3>The first version of Shadow Anchor</h3></article><article><p data-source-key="shadow.marker1" data-source-page="5">I replaced the action queue with a reusable teleport marker. The player chooses a destination and automatically arrives there after three enemy turns. During the countdown, normal movement remains available. This keeps the commitment to a future action while leaving the player free to handle the current encounter.</p>
+<span class="shadow-tag">Original Concept</span><h3>A reusable teleport marker</h3></article>
+</div>
+<p class="shadow-callout" data-source-key="shadow.marker2" data-source-page="5">The marker also gives advance planning a more direct benefit. Instead of earning extra movement points, players can avoid backtracking, cross an obstacle, or arrive where an enemy will be. Throwing a marker before dealing with a nearby guard allows both actions to develop during the same turns. The mechanic changed, but the original idea remained: understanding the future should make the player more effective in the present.</p></section>
+<section class="shadow-section" aria-labelledby="shadow-rules-title"><div class="shadow-section-heading">
+<span class="shadow-index">02</span><span class="shadow-kicker">Core Gameplay /</span>
+</div>
+<h2 id="shadow-rules-title">Core Gameplay</h2>
+<div class="shadow-stats">
+<div>
+<strong>5</strong><span data-source-key="shadow.movement" data-source-page="4">The player and mobile enemies normally receive 5 action points per turn.</span>
+</div>
+<div>
+<strong>5</strong><span data-source-key="shadow.marker" data-source-page="4">Throw a reusable marker for free within five cells of horizontal and vertical distance combined.</span>
+</div>
+<div>
+<strong>3</strong><span data-source-key="shadow.marker" data-source-page="4">The player automatically teleports to the marker after three enemy turns, before the next player turn begins.</span>
+</div>
+</div>
+<p class="shadow-copy" data-source-key="shadow.objective" data-source-page="4">Eliminate all enemies. Finish in fewer turns to earn a higher star rating.</p>
+<p class="shadow-copy" data-source-key="shadow.kills" data-source-page="4">Enter an enemy's cell during the player turn to kill it. After being discovered, the player cannot kill an enemy by moving into its cell directly from the front.</p>
+<ol class="shadow-turn-flow" aria-label="Turn resolution order">
+<li>
+<span>01 / PLAYER PHASE</span><h3>Player Phase</h3>
+<p data-source-key="shadow.flow1" data-source-page="7">Observe the map and plan a route. Move, eliminate enemies, and optionally throw a teleport marker.</p>
+</li>
+<li>
+<span>02 / PLAYER PHASE</span><h3>Player Phase</h3>
+<p data-source-key="shadow.flow2" data-source-page="7">End the player turn and resolve platform movement.</p>
+</li>
+<li>
+<span>03 / ENEMY PHASE</span><h3>Enemy Phase</h3>
+<p data-source-key="shadow.flow3" data-source-page="7">Resolve enemy actions, then update the teleport countdown.</p>
+</li>
+<li>
+<span>04 / TELEPORT COUNTDOWN</span><h3>Teleport Countdown</h3>
+<p data-source-key="shadow.flow4" data-source-page="7">Resolve teleportation when the countdown reaches zero.</p>
+</li>
+</ol>
+<p class="shadow-callout" data-source-key="shadow.failure" data-source-page="4">Enemy contact during the enemy turn, gunfire, or active traps can kill the player. A shield absorbs one lethal event.</p></section>
+<section class="shadow-section" aria-labelledby="shadow-systems-title"><div class="shadow-section-heading">
+<span class="shadow-index">03</span><span class="shadow-kicker">Enemy Behavior /</span>
+</div>
+<h2 id="shadow-systems-title">Enemy Behavior</h2>
+<p class="shadow-copy" data-source-key="shadow.enemies" data-source-page="6">Mobile enemies follow fixed patrol routes. Guards have a forward-facing 90-degree field of view, blocked by walls and other enemies. On detection, they pursue the player. After losing sight, they investigate the last known position, search nearby, and return to the nearest reachable patrol point if the player is not found.</p>
+<div class="shadow-enemies">
+<article><div class="shadow-enemy-label"><span>01 / NORMAL GUARD</span></div>
+<img src="assets/shadow-design-guard.webp" alt="Normal guard model" loading="lazy"><p data-source-key="shadow.enemy1" data-source-page="6">Patrols, pursues, and attacks through contact.</p></article><article><div class="shadow-enemy-label"><span>02 / SNIPER</span></div>
+<img src="assets/shadow-design-pistol.webp" alt="Stationary sniper model" loading="lazy"><p data-source-key="shadow.enemy2" data-source-page="6">Stays stationary and threatens a straight firing line.</p></article><article><div class="shadow-enemy-label"><span>03 / ARMED GUARD</span></div>
+<img src="assets/shadow-design-sniper.webp" alt="Armed guard model" loading="lazy"><p data-source-key="shadow.enemy3" data-source-page="6">Becomes alerted on first detection and can shoot on later sightings.</p></article>
+</div>
+<details class="shadow-fold"><summary>Environmental interactions<span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-table-wrap"><table class="shadow-table">
+<thead><tr>
+<th scope="col">Element</th>
+<th scope="col">Effect on the plan</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">Walls &amp; gaps</th>
+<td data-source-key="shadow.element1" data-source-page="8">Restrict movement and shape routes; walls also block vision.</td>
+</tr>
+<tr>
+<th scope="row">Moving platforms</th>
+<td data-source-key="shadow.element2" data-source-page="8">Transport actors and teleport markers. Player Platforms move only while carrying the player and do not carry enemies.</td>
+</tr>
+<tr>
+<th scope="row">Pressure plates</th>
+<td data-source-key="shadow.element3" data-source-page="8">Toggle automatic platforms, traps, and cameras when pressed by an actor.</td>
+</tr>
+<tr>
+<th scope="row">Electric traps</th>
+<td data-source-key="shadow.element4" data-source-page="8">Harm either side and become inactive after discharging.</td>
+</tr>
+<tr>
+<th scope="row">Cameras</th>
+<td data-source-key="shadow.element5" data-source-page="8">Detect the player and alert nearby mobile enemies.</td>
+</tr>
+<tr>
+<th scope="row">Shields</th>
+<td data-source-key="shadow.element6" data-source-page="8">Absorb one lethal event; charges do not stack.</td>
+</tr>
+</tbody>
+</table></div></details></section>
+<section class="shadow-section" aria-labelledby="shadow-levels-title"><div class="shadow-section-heading">
+<span class="shadow-index">04</span><span class="shadow-kicker">Level Design /</span>
+</div>
+<h2 id="shadow-levels-title">Level Design</h2>
+<p class="shadow-lead" data-source-key="shadow.levels" data-source-page="12">The intended difficulty curve follows a cycle of introduction, practice, and combination. Levels 1–3 establish the core stealth rules, Levels 4–6 focus on shields, Levels 7–9 develop platform timing, and Levels 10–12 combine environmental mechanisms. Each section begins with a simpler situation so players can understand its main idea before facing more demanding combinations. Difficulty increases through patrol coverage, route complexity, timing, and the number of systems players must consider together. Introducing a mechanic provides a brief reduction in complexity, while the final level of each section tests what players have learned. Star ratings encourage players to revisit familiar layouts and find more efficient solutions.</p>
+<div class="shadow-stage-path" aria-label="Four-stage level progression">
+<div>
+<span>01–03</span><strong>Core stealth</strong>
+</div>
+<div>
+<span>04–06</span><strong>Shields</strong>
+</div>
+<div>
+<span>07–09</span><strong>Platforms</strong>
+</div>
+<div>
+<span>10–12</span><strong>Mechanisms</strong>
+</div>
+</div>
+<div class="shadow-level-group">
+<div class="shadow-group-heading">
+<span>01–03</span><div><h3>Core stealth</h3></div>
+</div>
+<details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 01</span><span>This opening level teaches basic concepts such as grid movement, action points, and kills, as well as the core teleportation mechanic.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l1" data-source-page="14">Players learn to read enemy facing directions and choose a safe approach before ending their turn. To ensure that players use teleportation, the enemy at the bottom of the map can only be killed by teleporting across the wall.</p>
+<figure><a href="assets/shadow-design-level-01.webp" target="_blank" rel="noopener" aria-label="View Level 1 layout at full size"><img src="assets/shadow-design-level-01.webp" alt="Shadow Anchor Level 1 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 02</span><span>The second level makes kill order more important.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l2" data-source-page="15">A nearby enemy may be easy to reach but leave the player far from the remaining targets. Choosing a different first target can reduce backtracking across the map. One enemy was removed from the original layout because the encounter was too demanding for a second level. The revision keeps the route-planning problem while reducing the pressure during the early learning stage.</p>
+<figure><a href="assets/shadow-design-level-02.webp" target="_blank" rel="noopener" aria-label="View Level 2 layout at full size"><img src="assets/shadow-design-level-02.webp" alt="Shadow Anchor Level 2 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level" open><summary><span class="shadow-level-number">LEVEL 03</span><span>This level brings the basic rules together through a longer sequence of encounters.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l3" data-source-page="16">The marker can be placed before attacking one guard, preparing the player's arrival near another. The opportunity to save turns comes from overlapping the countdown with useful movement and kills instead of treating teleportation as a separate task.</p>
+<figure><a href="assets/shadow-design-level-03.webp" target="_blank" rel="noopener" aria-label="View Level 3 layout at full size"><img src="assets/shadow-design-level-03.webp" alt="Shadow Anchor Level 3 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details>
+</div>
+<div class="shadow-level-group">
+<div class="shadow-group-heading">
+<span>04–06</span><div><h3>Shields &amp; enemy types</h3></div>
+</div>
+<details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 04</span><span>This level introduces two new elements: shields and snipers.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l4" data-source-page="17">Players learn how the new enemy works and how to use a shield to create room to maneuver and avoid defeat.</p>
+<figure><a href="assets/shadow-design-level-04.webp" target="_blank" rel="noopener" aria-label="View Level 4 layout at full size"><img src="assets/shadow-design-level-04.webp" alt="Shadow Anchor Level 4 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 05</span><span>The compact layout requires players to plan their movement carefully.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l5" data-source-page="18">Using the shield at the first threat may remove the option of a more valuable shortcut later. A stronger route collects protection while moving toward a target and saves it for the crossing that would otherwise cost the most time.</p>
+<figure><a href="assets/shadow-design-level-05.webp" target="_blank" rel="noopener" aria-label="View Level 5 layout at full size"><img src="assets/shadow-design-level-05.webp" alt="Shadow Anchor Level 5 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 06</span><span>This level introduces a new enemy type, the armed guard, which can both move and shoot.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l6" data-source-page="19">It also provides more shields than earlier levels so that players can learn how to deal with this enemy without failing too easily.</p>
+<figure><a href="assets/shadow-design-level-06.webp" target="_blank" rel="noopener" aria-label="View Level 6 layout at full size"><img src="assets/shadow-design-level-06.webp" alt="Shadow Anchor Level 6 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details>
+</div>
+<div class="shadow-level-group">
+<div class="shadow-group-heading">
+<span>07–09</span><div><h3>Platform timing</h3></div>
+</div>
+<details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 07</span><span>This level introduces moving platforms as a way to cross gaps and reach different parts of the map.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l7" data-source-page="20">The main learning goal is to understand when to board and ride platforms, and how to combine platform movement with teleportation to finish the level in fewer turns.</p>
+<figure><a href="assets/shadow-design-level-07.webp" target="_blank" rel="noopener" aria-label="View Level 7 layout at full size"><img src="assets/shadow-design-level-07.webp" alt="Shadow Anchor Level 7 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 08</span><span>This level shows that snipers can kill the player even while the player is riding a platform.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l8" data-source-page="21">Players must compare their intended destination with the platforms' changing positions. The challenge is to coordinate movement and teleport timing so that reaching a new area also leaves a safe next action.</p>
+<figure><a href="assets/shadow-design-level-08.webp" target="_blank" rel="noopener" aria-label="View Level 8 layout at full size"><img src="assets/shadow-design-level-08.webp" alt="Shadow Anchor Level 8 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 09</span><span>The platform section ends with a larger encounter combining transport and mixed enemy threats.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l9" data-source-page="22">Players must plan both the crossing and the situation they will face on arrival, including patrol positions and firing lines. This creates a second difficulty peak by combining navigation with the combat rules learned earlier.</p>
+<figure><a href="assets/shadow-design-level-09.webp" target="_blank" rel="noopener" aria-label="View Level 9 layout at full size"><img src="assets/shadow-design-level-09.webp" alt="Shadow Anchor Level 9 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details>
+</div>
+<div class="shadow-level-group">
+<div class="shadow-group-heading">
+<span>10–12</span><div><h3>Mechanism combinations</h3></div>
+</div>
+<details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 10</span><span>This level introduces pressure plates, electric traps, and surveillance cameras within a smaller encounter.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l10" data-source-page="23">Players learn that entering a plate changes the state of other systems and can alter both opportunities and danger. The emphasis is on understanding cause and effect before applying it under greater pressure.</p>
+<figure><a href="assets/shadow-design-level-10.webp" target="_blank" rel="noopener" aria-label="View Level 10 layout at full size"><img src="assets/shadow-design-level-10.webp" alt="Shadow Anchor Level 10 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 11</span><span>This level combines pressure plates, cameras, and traps with earlier mechanics such as platforms.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l11" data-source-page="24">Players learn that automatic platforms are also controlled by pressure plates. Understanding this interaction helps them improve their performance.</p>
+<figure><a href="assets/shadow-design-level-11.webp" target="_blank" rel="noopener" aria-label="View Level 11 layout at full size"><img src="assets/shadow-design-level-11.webp" alt="Shadow Anchor Level 11 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details><details class="shadow-level"><summary><span class="shadow-level-number">LEVEL 12</span><span>As a result, I made the original Level 11 the final level.</span><span class="shadow-expand" aria-hidden="true"></span></summary><div class="shadow-level-body">
+<p data-source-key="shadow.l12" data-source-page="26">After playtesting, I removed some walls to give players more flexibility and make them less likely to get stuck. This encounter combines switching with platforms, shields, and multiple enemy threats. Players must consider how pressing a plate affects the wider map, rather than judging only the cell they are entering. The challenge shifts toward coordinating several systems while preserving a safe route through the level.</p>
+<figure><a href="assets/shadow-design-level-12.webp" target="_blank" rel="noopener" aria-label="View Level 12 layout at full size"><img src="assets/shadow-design-level-12.webp" alt="Shadow Anchor Level 12 layout showing routes, enemies, and level objects" loading="lazy"></a></figure>
+</div></details>
+</div>
+<details class="shadow-fold"><summary>Level Targets<span class="shadow-expand" aria-hidden="true"></span></summary><p class="shadow-copy" data-source-key="shadow.ratings" data-source-page="13">Teleportation gives players another way to move through a level. Turn targets encourage players to replay levels and complete them in fewer turns by making better use of different gameplay elements. The specific turn targets are based on both optimized routes and the number of turns players took during playtesting. Larger and more difficult levels have more forgiving targets, allowing players to earn high ratings even if they make a few small mistakes. In certain levels, players may discover interactions that significantly reduce the number of turns needed to finish. For example, placing a teleport marker on an automatic platform allows it to travel before activation, enabling a long-distance teleport. Players can still complete these levels without discovering such interactions, but finding them can be a rewarding surprise.</p>
+<div class="shadow-table-wrap"><table class="shadow-table shadow-ratings">
+<caption>Level Targets</caption>
+<thead><tr>
+<th scope="col">Level</th>
+<th scope="col">Three stars</th>
+<th scope="col">Two stars</th>
+<th scope="col">One star</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">01</th>
+<td>≤3</td>
+<td>4–5</td>
+<td>6+</td>
+</tr>
+<tr>
+<th scope="row">02</th>
+<td>≤10</td>
+<td>11–13</td>
+<td>14+</td>
+</tr>
+<tr>
+<th scope="row">03</th>
+<td>≤11</td>
+<td>12–14</td>
+<td>15+</td>
+</tr>
+<tr>
+<th scope="row">04</th>
+<td>≤5</td>
+<td>6–7</td>
+<td>8+</td>
+</tr>
+<tr>
+<th scope="row">05</th>
+<td>≤11</td>
+<td>12–15</td>
+<td>16+</td>
+</tr>
+<tr>
+<th scope="row">06</th>
+<td>≤13</td>
+<td>14–17</td>
+<td>18+</td>
+</tr>
+<tr>
+<th scope="row">07</th>
+<td>≤9</td>
+<td>10–12</td>
+<td>13+</td>
+</tr>
+<tr>
+<th scope="row">08</th>
+<td>≤18</td>
+<td>19–21</td>
+<td>22+</td>
+</tr>
+<tr>
+<th scope="row">09</th>
+<td>≤16</td>
+<td>17–20</td>
+<td>21+</td>
+</tr>
+<tr>
+<th scope="row">10</th>
+<td>≤4</td>
+<td>5–6</td>
+<td>7+</td>
+</tr>
+<tr>
+<th scope="row">11</th>
+<td>≤10</td>
+<td>11–13</td>
+<td>14+</td>
+</tr>
+<tr>
+<th scope="row">12</th>
+<td>≤27</td>
+<td>28–33</td>
+<td>34+</td>
+</tr>
+</tbody>
+</table></div></details></section>
+<section class="shadow-section" aria-labelledby="shadow-playtest-title"><div class="shadow-section-heading">
+<span class="shadow-index">05</span><span class="shadow-kicker">Playtest /</span>
+</div>
+<h2 id="shadow-playtest-title">Playtest</h2>
+<p class="shadow-copy" data-source-key="shadow.playintro" data-source-page="27">I conducted two rounds of playtesting at different stages of development. During both rounds, I observed how players played the game rather than talking to them during play. After each session, I collected their feedback to improve the game.</p>
+<p class="shadow-copy" data-source-key="shadow.tutorial" data-source-page="10">The tutorial introduces mechanics through short explanations within the levels. Each prompt pauses the game and highlights the relevant character or object, helping players connect the explanation to the situation on screen. The opening level covers movement, action points, kills, and teleportation, while later levels introduce shields, enemy types, platforms, and mechanisms as they appear.</p>
+<div class="shadow-tutorial">
+<div>
+<p data-source-key="shadow.playtutorial1" data-source-page="27">Before the first round, I had not finished the tutorial, so I prepared a control instruction sheet for players. However, I found that a step-by-step tutorial was important because players tended to ask me for help rather than consult the sheet.</p>
+<p data-source-key="shadow.playtutorial2" data-source-page="27">Before the second round, I added art assets, music, sound effects, and a tutorial to the game. The tutorial received positive feedback because it helped players understand the mechanics and controls.</p>
+<h3>Tutorial</h3>
+</div>
+<figure><img src="assets/shadow-design-tutorial.webp" alt="In-level tutorial pausing the encounter to explain a sniper firing line" loading="lazy"></figure>
+</div>
+<div class="shadow-test-notes">
+<article><p data-source-key="shadow.playlevel2" data-source-page="27">The first playtest also revealed a problem with Level 2: players took much longer than I expected to finish it, suggesting that the difficulty curve was not smooth enough. Removing one enemy was intended to make the transition from learning individual actions to planning a sequence less abrupt. Level 2 received more positive feedback during the second playtest.</p>
+<span>Playtest</span><h3>Level 2</h3></article><article><p data-source-key="shadow.playfinal1" data-source-page="27">However, problems emerged in Levels 11 and 12. Players spent a long time on Level 11, while almost all players gave up on Level 12 after only one or two attempts. The main issue was that Level 12 was too large and took too long to complete, making failure particularly frustrating.</p>
+<p data-source-key="shadow.playfinal2" data-source-page="27">Based on the playtest results, I removed the original Level 12 and made an adjusted version of the original Level 11 the final level. I then created a new Level 11 to replace it. Playtesting also helped me identify many bugs and minor issues, which improved the overall user experience.</p>
+<span>Playtest</span><h3>Levels 11 and 12</h3></article>
+</div>
+<div class="shadow-final-comparison">
+<figure><img src="assets/shadow-design-original-final.webp" alt="Original large Level 12, with several separated encounter areas" loading="lazy"></figure><figure><img src="assets/shadow-design-level-12.webp" alt="Revised final level combining mechanisms in a more flexible encounter" loading="lazy"></figure>
+</div>
+<details class="shadow-fold"><summary>Controls<span class="shadow-expand" aria-hidden="true"></span></summary><p class="shadow-copy" data-source-key="shadow.feedback" data-source-page="9">Reachable cells and the hovered target are highlighted. Marker targeting distinguishes valid and invalid destinations.</p>
+<div class="shadow-table-wrap"><table class="shadow-table">
+<thead><tr>
+<th scope="col">Input</th>
+<th scope="col">Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">Left click</th>
+<td>Move to a highlighted reachable cell</td>
+</tr>
+<tr>
+<th scope="row">Space</th>
+<td>End the player turn</td>
+</tr>
+<tr>
+<th scope="row">R</th>
+<td>Undo movement during the current player turn</td>
+</tr>
+<tr>
+<th scope="row">F</th>
+<td>Aim the teleport marker</td>
+</tr>
+<tr>
+<th scope="row">Left click / Space while aiming</th>
+<td>Throw the marker</td>
+</tr>
+<tr>
+<th scope="row">C</th>
+<td>Cancel aiming</td>
+</tr>
+<tr>
+<th scope="row">WASD</th>
+<td>Pan the camera</td>
+</tr>
+<tr>
+<th scope="row">Q / E</th>
+<td>Rotate the camera</td>
+</tr>
+<tr>
+<th scope="row">Mouse wheel</th>
+<td>Zoom</td>
+</tr>
+</tbody>
+</table></div></details></section>
+<section class="shadow-section" aria-labelledby="shadow-tools-title"><div class="shadow-section-heading">
+<span class="shadow-index">06</span><span class="shadow-kicker">Tools /</span>
+</div>
+<h2 id="shadow-tools-title">Tools</h2>
+<p class="shadow-copy" data-source-key="shadow.tools" data-source-page="28">The game is developed in Unity with a custom grid-based level editor. Scene-view brushes place terrain, enemies, patrol routes, platforms, and mechanisms. Inspector settings adjust enemy facing, vision, and object behavior, while previews and level generation support quick iteration on layouts and difficulty.</p>
+<figure><a href="assets/shadow-22.webp" target="_blank" rel="noopener" aria-label="View the custom level editor at full size"><img src="assets/shadow-22.webp" alt="Unity custom grid editor with scene brushes, patrol settings, platforms, and mechanism controls" loading="lazy"></a></figure><div class="shadow-credit-links">
+<span>Credits</span><a href="https://kuu-inc.itch.io/future-outpost" target="_blank" rel="noopener">Future Outpost</a><a href="https://pixabay.com/music/ambient-void-protocol-dark-suspense-sci-fi-465799/" target="_blank" rel="noopener">Music source</a>
+</div></section>
+</div>
+
+
+
+
 </div><nav class="project-navigation" aria-label="Project navigation"><a class="project-nav-link previous-project" href="tracezero.html" rel="prev"><span class="project-nav-label">PREVIOUS PROJECT</span></a><a class="project-nav-link next-project" href="jelly-battle.html" rel="next"><span class="project-nav-label">NEXT PROJECT</span></a></nav></div></main><footer class="wrap footer"><a class="brand footer-brand" href="index.html">Qicheng Wu</a><div class="footer-emails"><a class="email-address" href="mailto:qw2444@nyu.edu" aria-label="qw2444@nyu.edu">qw2444@nyu.edu</a><a class="email-address" href="mailto:1020050806@qq.com" aria-label="1020050806@qq.com">1020050806@qq.com</a></div><a class="back-top" href="#top"><span class="">Back to top</span></a></footer></body></html>
