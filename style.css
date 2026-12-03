@@ -176,6 +176,7 @@
 .shadow-level-body{padding:0 0 30px 96px}.shadow-level-body>p{font-size:1rem;color:var(--muted);margin-bottom:14px;max-width:830px}
 .shadow-design figure{margin:28px 0 0}.shadow-design figure img{max-height:none;height:auto;object-fit:initial;background:none;border:1px solid #5a99a388}
 .shadow-design figure a{display:block}.shadow-design figcaption{color:var(--muted);font-size:.8125rem;line-height:1.6;margin-top:12px}
+.shadow-design .shadow-level-body figure{width:80%;margin-inline:auto}
 .shadow-fold{border-top:1px solid var(--shadow-line);border-bottom:1px solid var(--shadow-line);margin-top:30px}.shadow-fold>summary{font-weight:500}.shadow-fold>.shadow-copy{margin-top:0}
 .shadow-table-wrap{margin:0 0 24px}.shadow-table{width:100%;border-collapse:collapse;text-align:left;font-size:.9375rem;margin-top:18px;line-height:1.75}.shadow-table th,.shadow-table td{padding:13px 12px;border-bottom:1px solid var(--shadow-line);vertical-align:top}.shadow-table th{font-weight:500;width:30%;color:#dde7eb}.shadow-table td{color:var(--muted)}.shadow-table thead th{background:#182530;color:var(--shadow-cyan);font-size:.8125rem;font-weight:500}.shadow-table tbody tr:nth-child(even){background:#14213155}.shadow-ratings th{width:25%}.shadow-table caption{text-align:left;padding:14px 12px;color:var(--muted);font-size:.8125rem}
 .shadow-tutorial{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;align-items:start}.shadow-tutorial p{font-size:.9375rem;color:var(--muted);margin-top:16px}.shadow-design .shadow-tutorial figure{margin-top:0}
