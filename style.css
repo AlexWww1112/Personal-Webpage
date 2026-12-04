@@ -254,4 +254,4 @@
 
 .market-design .market-photo-top-crop img{aspect-ratio:9/8;object-fit:cover;object-position:center top}
 
-.market-design img.market-resource-card.preparation{display:block;object-fit:contain;background:#fff;border:0}
+.market-design img.market-resource-card.preparation{display:block;object-fit:fill;background:#fff;border:0}
