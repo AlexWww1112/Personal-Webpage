@@ -251,3 +251,5 @@
 @media(max-width:680px){.shadow-core-rules,.shadow-game-flow{grid-template-columns:1fr;gap:18px}.shadow-rule{padding:20px}.shadow-rule-marker,.shadow-flow-step-5{grid-column:auto}.shadow-flow-title{font-size:1.5rem;margin-top:34px}.shadow-flow-step{padding:18px}.shadow-flow-status{gap:12px}.shadow-flow-step-4{min-height:190px}}
 
 .market-design .market-photo-compact{width:70%;margin-inline:0}
+
+.market-design .market-photo-top-crop img{aspect-ratio:9/8;object-fit:cover;object-position:center top}
