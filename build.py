@@ -21,7 +21,7 @@ dict(id='jelly-battle', name='Totally Serious Jelly Battle', kind='digital', yea
      type=['果冻主题战斗模拟器','Jelly-themed battle simulator'], role=['单位 / 系统 / 部分关卡设计','Unit / System / Selected level design'],
      short=['预算之内的战术，碰撞之间的幽默。','Tactical budgets. Comedic collisions.'],
      intro=['在西山居 SEED 培训期间，与设计师和程序员合作完成的果冻主题战斗模拟原型。围绕单位选择、部署和弹性碰撞展开。','A jelly-themed battle simulator prototype built with designers and programmers during the SEED training program at Amazing Seasun Games, centered on unit selection, deployment, and bouncy collisions.'],
-     cover='jelly-battle-cover.jpg',images=[],links=[],
+     cover='jelly-battle-cover.jpg', video='jelly-battle-trailer.mp4', images=[], links=[],
      sections=[('我的工作','My contribution','用单位和配置构建战术选择。','Build tactical choices through units and placement.',
      '我参与单位与系统设计，设计大部分单位类型、配置单位数值，并制作两张地图及部分教程关卡。项目在约三周内以 Unreal Engine 5 完成可玩 Demo，探索有限预算下的单位组合与部署。',
      'I worked on unit and system design, designed most unit types, configured their statistics, and created two maps and selected tutorial levels. The team built a playable Unreal Engine 5 demo in about three weeks, exploring combinations and placement within a limited budget.'),
@@ -76,7 +76,7 @@ def card(p):
         art_cls = 'project-art type-card jelly-battle'
     return f'''<article class="project"><a class="{art_cls}" href="{p['id']}.html">{visual}<span class="art-label">{p['engine']} / {p['year']}</span><span class="open-label">{t('查看项目','View project')}</span></a><div class="project-info"><div class="eyebrow">{t(*p['type'])}</div><h3><a href="{p['id']}.html">{p['name']}</a></h3></div></article>'''
 
-home=f'''<main id="main"><section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">{t('关于我','About')}</div>{t('邬玘承 Alex','Qicheng (Alex) Wu',tag='h1')}<div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h2>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h2>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity</span><span>Unreal Engine 5</span></div><div class="about-email">{email_link(address=EMAIL_EN)}{email_link(address=EMAIL_ZH)}</div></div></div></section><section class="games wrap" id="games"><h2>{t('游戏作品','Games')}</h2><div class="project-grid">{''.join(card(p) for p in projects)}</div></section></main>'''
+home=f'''<main id="main"><section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow accent">{t('关于我','About')}</div>{t('邬玘承 Alex','Qicheng (Alex) Wu',tag='h1')}<img class="about-portrait" src="assets/qicheng-wu.webp" alt="Qicheng (Alex) Wu holding a camera" width="720" height="960"><div class="school">NYU SHANGHAI<br>{t('计算机科学 / 交互媒体艺术','Computer Science / Interactive Media Arts')}</div></div><div><h2>{t('我关心玩家为什么做出一个选择。','I’m interested in why players make a choice.')}</h2>{t('我的实践涵盖游戏系统、关卡、叙事与原型开发。在设计中，我关注少量规则如何产生丰富的互动，也通过观察玩家的理解、犹豫与尝试，重新审视自己的决定。','My practice spans game systems, levels, narrative, and prototyping. I explore how a small set of rules creates rich interactions, and use players’ understanding, hesitation, and experimentation to reconsider my own decisions.',tag='p',cls='muted')}<div class="skills"><span>Unity</span><span>Unreal Engine 5</span></div><div class="about-email">{email_link(address=EMAIL_EN)}{email_link(address=EMAIL_ZH)}</div></div></div></section><section class="games wrap" id="games"><h2>{t('游戏作品','Games')}</h2><div class="project-grid">{''.join(card(p) for p in projects)}</div></section></main>'''
 (D/'index.html').write_text(document('Game Design Portfolio',home),encoding='utf-8')
 
 for i,p in enumerate(projects):
@@ -84,6 +84,8 @@ for i,p in enumerate(projects):
     backdrop=f'<img src="assets/{p["cover"]}" alt="" class="case-backdrop" aria-hidden="true">'
     trailer=p.get('trailer')
     lead=f'<div class="case-trailer"><iframe src="https://www.youtube.com/embed/{trailer}?rel=0&amp;playsinline=1" title="{escape(p["name"])} trailer" width="1280" height="720" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' if trailer else ''
+    if p.get('video'):
+        lead = f'<div class="case-trailer local-trailer" id="trailer"><video controls playsinline preload="none" poster="assets/{p["cover"]}" aria-label="{escape(p["name"])} trailer" width="1920" height="1080" src="assets/{p["video"]}"><a href="assets/{p["video"]}">Download the trailer</a></video></div>'
     project_links=f'<div class="case-links">{links}</div>' if links else ''
     sections=''
     for j,(zhlabel,enlabel,zhtitle,entitle,zhbody,enbody) in enumerate(p['sections']):
